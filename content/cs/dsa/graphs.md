@@ -87,7 +87,7 @@ Let `V = {0,1,2,3,4}` and edges
 
 - **Total degree rules.** Undirected: `Sum_u deg(u) = 2m`. Directed: `Sum_u deg+(u) = Sum_u deg-(u) = m`. These identities are handy for sanity checks.
 
-- **Paths and shortest paths.** On unweighted graphs, **BFS** from a source gives shortest hop counts. With nonnegative weights, use [[cs/dsa/dijkstras-algorithm|Dijkstra's Algorithm]]; with negatives (no negative cycles), [[cs/dsa/floyd-warshall|Floyd–Warshall Algorithm]] or Bellman–Ford.
+- **Paths and shortest paths.** On unweighted graphs, **BFS** from a source gives shortest hop counts. With nonnegative weights, use [[cs/dsa/dijkstras-algorithm|Dijkstra's Algorithm]]; with negatives (no negative cycles), [[cs/dsa/floyd-warshall|Floyd–Warshall Algorithm]] or [[cs/dsa/bellman-ford|Bellman–Ford]].
 
 - **Components.** Undirected connectivity uses BFS/DFS to find components. Directed graphs split into **SCCs** (strongly connected components) via algorithms like Kosaraju/Tarjan (both DFS-based).
 

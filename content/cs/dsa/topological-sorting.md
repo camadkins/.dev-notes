@@ -152,7 +152,7 @@ Both algorithms detect cycles within the same budget.
 
 - **[[cs/systems/deadlock|Deadlock detection]] & reasoning:** Detect cycles in resource graphs; if a topo order exists, the system is acyclic.
 
-- **Graph algorithms as subroutines:** Many DP-on-DAG problems (longest path in DAG, counting paths, reachability) iterate vertices in **topological order**.
+- **Graph algorithms as subroutines:** Many DP-on-DAG problems ([[cs/dsa/shortest-paths-in-a-dag|longest path in DAG]], counting paths, reachability) iterate vertices in **topological order**.
 
 ## Common Pitfalls or Edge Cases
 

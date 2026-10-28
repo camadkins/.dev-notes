@@ -183,7 +183,7 @@ for each v in V:
 - **Directed graphs:** Outgoing edges determine reachability; distances respect direction.
     
 - **Weighted graphs:** BFS computes shortest paths **only** when all edges have equal weight (or unit weight).  
-    For nonnegative weights, use **Dijkstra’s algorithm**; for negative edges without cycles, use **Bellman–Ford**.
+    For nonnegative weights, use **Dijkstra’s algorithm**; for negative edges without cycles, use **[[cs/dsa/bellman-ford|Bellman–Ford]]**.
     
 
 > [!warning]  

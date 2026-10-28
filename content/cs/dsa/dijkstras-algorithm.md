@@ -13,7 +13,7 @@ aliases: []
 
 ## Overview
 
-**Dijkstra’s algorithm** computes **single-source shortest paths** in graphs with **non-negative edge weights**. It maintains a set `S` of **settled** vertices (final distances) and a **priority queue** keyed by current best tentative distances for a **frontier** of discovered vertices. Each step removes the vertex with minimum tentative distance, **relaxes** its outgoing edges, and repeats until all reachable vertices are settled. The method is correct because removing the smallest tentative distance is safe when all edges are non-negative.
+**Dijkstra’s algorithm** computes **single-source shortest paths** in graphs with **non-negative edge weights**. It maintains a set `S` of **settled** vertices (final distances) and a **priority queue** keyed by current best tentative distances for a **frontier** of discovered vertices. Each step removes the vertex with minimum tentative distance, **[[cs/dsa/edge-relaxation|relaxes]]** its outgoing edges, and repeats until all reachable vertices are settled. The method is correct because removing the smallest tentative distance is safe when all edges are non-negative.
 
 ![Dijkstra state after popping b: settled set S with final distances, frontier PQ with tentative keys, and relaxation edges highlighted](cs/dsa/assets/dijkstra-frontier.svg)
 
@@ -131,7 +131,7 @@ Let `n = |V|`, `m = |E|`.
 ## Common Pitfalls or Edge Cases
 
 > [!warning]  
-> **Negative edges.** Any negative edge invalidates the greedy choice. Use Bellman–Ford or Johnson’s reweighting before Dijkstra.
+> **Negative edges.** Any negative edge invalidates the greedy choice. Use [[cs/dsa/bellman-ford|Bellman–Ford]] or Johnson’s reweighting before Dijkstra.
 
 > [!warning]  
 > **Visited too early.** Do **not** mark a vertex “visited” on discovery. Only treat it as settled when it is **popped** from the PQ; otherwise improvements get ignored.

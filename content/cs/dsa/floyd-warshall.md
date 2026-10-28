@@ -151,7 +151,7 @@ Let `n = |V|`.
 
 - **Blocking / [[cs/systems/memory-hierarchy-and-caching|cache-friendly loops]]:** Reorder the triple loop to improve cache reuse (`for k { for i { for j { ... }}}` is standard). For large `n`, **block** `i, j` loops (tiling) to keep working submatrices in cache.
 
-- **Early exits:** If an application only needs some rows/columns (e.g., from a small subset of sources), prefer running Dijkstra/Bellman–Ford from those sources instead of full Floyd–Warshall.
+- **Early exits:** If an application only needs some rows/columns (e.g., from a small subset of sources), prefer running Dijkstra/[[cs/dsa/bellman-ford|Bellman–Ford]] from those sources instead of full Floyd–Warshall.
 
 - **Negative-cycle propagation:** After the main phase, a final pass can mark `(i, j)` as **-∞** if there exists a `k` with `dist[k][k] < 0` and both `i` can reach `k` and `k` can reach `j`. This explicitly signals "no well-defined shortest path."
 
@@ -160,7 +160,7 @@ Let `n = |V|`.
 
 - **[[cs/systems/bgp-and-internet-routing-as-control|Routing and policy analysis]]:** All-pairs latency/cost maps in networks, road graphs (when small enough), or inter-module call graphs.
 
-- **Prerequisite/ordering graphs:** Detect **inconsistencies** (negative cycles) when modeling constraints as weights.
+- **Prerequisite/ordering graphs:** Detect **inconsistencies** (negative cycles) when [[cs/dsa/difference-constraints|modeling constraints as weights]].
 
 - **Transitive closure / reachability** (Warshall): task dependency planning, database query optimization.
 
