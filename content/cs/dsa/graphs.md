@@ -157,6 +157,8 @@ Graphs model entities and relationships with almost no baggage. Know the basics 
 
 - [[cs/dsa/floyd-warshall|Floyd–Warshall Algorithm]]
 
+- [[cs/dsa/flow-networks|Flow Networks]]
+
 ## Sources
 
 - Graph theory, Wikipedia. https://en.wikipedia.org/wiki/Graph_theory . Backs the formalism `G = (V, E)` with `E` a set of pairs drawn from `V`, the undirected/directed split into unordered pairs versus ordered pairs, weighted graphs as graphs carrying a numeric weight per edge, and the simple-graph restriction to no parallel edges and no self-loops.

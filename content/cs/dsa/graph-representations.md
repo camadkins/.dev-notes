@@ -164,6 +164,8 @@ Representation choices ripple into:
 
 - [[cs/dsa/dijkstras-algorithm|Dijkstra's Algorithm]]
 
+- [[cs/dsa/flow-networks|Flow Networks]]
+
 ## Sources
 
 - Jeff Erickson, Algorithms, Chapter 5: Basic Graph Algorithms. https://jeffe.cs.illinois.edu/teaching/algorithms/book/05-graphs.pdf . Backs the operation-cost table nearly line for line: adjacency-list space `Theta(V + E)` against adjacency-matrix space `Theta(V^2)` held regardless of the actual edge count, neighbor listing in `Theta(1 + deg(v))` from a list against `Theta(V)` from a matrix row, constant-time edge tests from a matrix, and the improvement of the list-side edge test to `O(1 + log deg(u))` with a balanced search tree or to expected `O(1)` with a hash table. It also backs the traversal comparison in the Algorithmic Fit section, since it gives whatever-first search as `O(V + E)` under a standard adjacency list and `O(V^2 + E)` when the same graph is stored as an adjacency matrix.

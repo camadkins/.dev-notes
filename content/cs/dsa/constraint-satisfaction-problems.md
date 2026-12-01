@@ -133,7 +133,7 @@ function REVISE(Xi, Xj):
 
 ### Global Constraints & Stronger Propagation
 
-- **All-different:** Use matching-based propagation (Hall intervals) to remove domain values implied by [[cs/math/pigeonhole-principle|pigeonhole]] constraints.
+- **All-different:** Use [[cs/dsa/bipartite-matching|matching]]-based propagation (Hall intervals) to remove domain values implied by [[cs/math/pigeonhole-principle|pigeonhole]] constraints.
 
 - **Cumulative (scheduling):** Propagate resource usage over time windows to prune impossible start times.
 

@@ -230,6 +230,8 @@ Stacks implement **LIFO** access with a minimal, efficient API. Array-backed sta
 
 - [[cs/dsa/stack-using-linked-list|Stack Using Linked List]]
 
+- [[cs/dsa/stack-using-queue|Stack Using Queue]]
+
 - [[cs/dsa/recursion|Recursion]]
 
 - [[cs/dsa/depth-first-search-algorithms|Depth-First Search Algorithms]]

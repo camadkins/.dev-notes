@@ -266,4 +266,6 @@ Queues provide **FIFO** semantics with simple `ENQUEUE`/`DEQUEUE` operations. Th
 
 - [[cs/dsa/circular-queue|Circular Queue]]
 
+- [[cs/dsa/enque-and-deque-operations|Queue Operations]]
+
 - [[cs/dsa/breadth-first-search-algorithms|Breadth-First Search Algorithms]]

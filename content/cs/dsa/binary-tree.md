@@ -176,6 +176,8 @@ function height(node):
 
 - [[cs/dsa/tree-traversal|Tree Traversals]]
 
+- [[cs/dsa/types-of-binary-tree|Types of Binary Tree]]
+
 - [[cs/dsa/recursion|Recursion]]
 
 - [[cs/dsa/graph-representations|Graph Representations]]

@@ -290,6 +290,10 @@ Shortest path `A → F` reconstructed by chasing parents: `F ← E ← C ← A` 
     
 - [[cs/dsa/adjacency-matrix|Adjacency Matrix]]
     
+- [[cs/dsa/edmonds-karp|Edmonds-Karp]]
+    
+- [[cs/dsa/bipartite-matching|Bipartite Matching]]
+    
 
 ## Sources
 

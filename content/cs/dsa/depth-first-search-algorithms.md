@@ -147,6 +147,8 @@ DFS performs a **deep** exploration that yields a DFS forest, timestamps, and ed
     
 - [[cs/dsa/recursion|Recursion]]
 
+- [[cs/dsa/ford-fulkerson|Ford-Fulkerson]]
+
 ## Sources
 
 - Jeff Erickson, Algorithms, Chapter 6: Depth-First Search. https://jeffe.cs.illinois.edu/teaching/algorithms/book/06-dfs.pdf . Backs the white/gray/black state model as new, active, and finished defined against the clock, the fact that a vertex is active exactly while it sits on the recursion stack so the active vertices always form a directed path, the interval nesting that makes ancestry readable from `d[.]` and `f[.]`, and the four edge classes. It is the source for the correction made to the FORWARD/CROSS branch of the pseudocode: a forward edge satisfies `d[u] < d[v] < f[v] < f[u]`, meaning `v` is already finished and `f[v]` is set when the edge is examined, while a cross edge satisfies `f[v] < d[u]`, so the discovery times alone separate the two cases. It also backs the topological-order application, that every DAG has a topological ordering and the reversal of any postordering is one, and the acyclicity test in `O(V + E)`.

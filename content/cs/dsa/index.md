@@ -90,6 +90,8 @@ DS&A studies how to represent data and design algorithms that scale. The notes b
 - [[cs/dsa/dijkstras-algorithm|Dijkstra's Algorithm]] - [[cs/dsa/floyd-warshall|Floyd-Warshall]]
 - [[cs/dsa/edge-relaxation|Edge Relaxation]] - [[cs/dsa/bellman-ford|Bellman-Ford]] - [[cs/dsa/shortest-paths-in-a-dag|Shortest Paths in a DAG]] - [[cs/dsa/difference-constraints|Difference Constraints]]
 - [[cs/dsa/all-pairs-shortest-paths|All-Pairs Shortest Paths]] - [[cs/dsa/min-plus-matrix-multiplication|Min-Plus Matrix Multiplication]] - [[cs/dsa/johnsons-algorithm|Johnson's Algorithm]] - [[cs/dsa/transitive-closure|Transitive Closure]]
+- [[cs/dsa/flow-networks|Flow Networks]] - [[cs/dsa/residual-networks-and-augmenting-paths|Residual Networks]] - [[cs/dsa/max-flow-min-cut-theorem|Max-Flow Min-Cut]]
+- [[cs/dsa/ford-fulkerson|Ford-Fulkerson]] - [[cs/dsa/edmonds-karp|Edmonds-Karp]] - [[cs/dsa/bipartite-matching|Bipartite Matching]]
 - [[cs/dsa/minimum-spanning-trees-kruskal-prim|Minimum Spanning Trees]] - [[cs/dsa/kruskals-algorithm|Kruskal's]] - [[cs/dsa/prims-algorithm|Prim's]]
 - [[cs/dsa/topological-sorting|Topological Sorting]] - [[cs/dsa/disjoint-set|Disjoint Set (Union-Find)]]
 

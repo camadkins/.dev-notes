@@ -243,6 +243,8 @@ function DFS_TOPO(Adj):  // returns topological order or error on cycle
 
 - [[cs/dsa/floyd-warshall|Floyd–Warshall Algorithm]]
 
+- [[cs/dsa/residual-networks-and-augmenting-paths|Residual Networks and Augmenting Paths]]
+
 ## Sources
 
 - Jeff Erickson, Algorithms, Chapter 6: Depth-First Search. https://jeffe.cs.illinois.edu/teaching/algorithms/book/06-dfs.pdf . Backs the timestamp machinery and the edge classification exactly as stated here. It defines the three vertex states as new, active, and finished in terms of the clock against `d[.]` and `f[.]`, shows that the active vertices are precisely the ones on the recursion stack and therefore always form a directed path (the GRAY-is-a-stack-path invariant), and gives the four edge classes by interval nesting: tree and forward edges satisfy `d[u] < d[v] < f[v] < f[u]`, back edges satisfy `d[v] < d[u] < f[u] < f[v]` and imply a directed path from `v` back to `u`, and cross edges satisfy `f[v] < d[u]`. It is also the source for the correction made to the cross-edge bullet, since it states that the fourth ordering, `f[u] < d[v]`, is impossible. Finally it backs the topological-sort claim, that every DAG has a topological ordering and the reversal of any postordering is one, and that a graph can be tested for acyclicity in `O(V + E)` from a postordering.

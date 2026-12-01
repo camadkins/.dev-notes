@@ -145,6 +145,7 @@ Space complexity captures the **working memory** required by algorithms. Disting
 
 ## Related Notes
 - [[cs/dsa/time-complexity-analysis|Time Complexity Analysis]]
+- [[cs/dsa/time-complexity-and-space-complexity|Time & Space Complexity]]
 - [[cs/dsa/recursion|Recursion]]
 - [[cs/dsa/memory-allocation|Memory Allocation]]
 - [[cs/dsa/merge-sort|Merge Sort]]

@@ -180,6 +180,8 @@ Heaps pair a **local order constraint** (parent vs children) with a **complete-t
 
 - [[cs/dsa/binary-heap|Binary Heap]]
 
+- [[cs/dsa/heap-insert-delete|Binary Heap Operations]]
+
 - [[cs/dsa/heapify|Heapify]]
 
 - [[cs/dsa/heapsort|Heapsort]]
