@@ -35,7 +35,7 @@ Training a single perceptron is simple. The perceptron training rule nudges each
 
 $$w_j \leftarrow w_j + \eta \, (y - \hat{y}) \, x_j$$
 
-where $\eta$ is a small learning rate. If the true label exceeds the prediction, push the weights up along $x_j$, otherwise push them down. This rule is guaranteed to converge to a separating hyperplane, but only if the data is linearly separable and $\eta$ is small enough. On XOR it never settles, because no solution exists for it to find.
+where $\eta$ is a small learning rate. If the prediction is correct, nothing changes. If it's too low, each weight moves in the direction of its input $x_j$, and if it's too high, it moves the opposite way. Either way, that pushes the weighted sum toward the right answer. This rule is guaranteed to converge to a separating hyperplane, but only if the data is linearly separable and $\eta$ is small enough. On XOR it never settles, because no solution exists for it to find.
 
 ## Stacking Units Into Layers
 
@@ -45,12 +45,12 @@ This is a two-layer feedforward network, also called a multilayer perceptron. Si
 
 ## What Networks Can Represent
 
-The theoretical backing is the universal approximation theorem. George Cybenko proved in 1989 that a feedforward network with a single hidden layer of sigmoidal units can approximate [[cs/math/limits-and-continuity|any continuous function on a bounded domain]] to any desired accuracy. Kurt Hornik sharpened this in 1991, showing the power comes from the multilayer architecture itself rather than the specific activation function chosen.
+The theoretical backing is the universal approximation theorem. George Cybenko proved in 1989 that a feedforward network with a single hidden layer of sigmoidal units can approximate [[cs/math/limits-and-continuity|any continuous function on a closed, bounded domain]] to any desired accuracy. Kurt Hornik sharpened this in 1991, showing the power comes from the multilayer architecture itself rather than the specific activation function chosen.
 
 Read that result carefully, because it is easy to oversell. It is an existence theorem. It promises that a network with the right weights exists, but says nothing about how to find those weights (that job belongs to [[cs/deep-learning/backpropagation]] and [[cs/machine-learning/gradient-descent]]), and it may demand an impractically large hidden layer. A network that can represent a function is not the same as one you can train to compute it, and a big enough network can also overfit, which is why regularization matters. Representational power is the license to try, not a guarantee of success.
 
 > [!example]
-> Build AND as a single threshold unit with weights $w_1 = 1$, $w_2 = 1$, bias $b = -\tfrac{3}{2}$, firing when $w_1 x_1 + w_2 x_2 + b > 0$.
+> This example and the next use outputs of 0 and 1 instead of $-1$ and $+1$. The dividing line works the same way. Build AND as a single threshold unit with weights $w_1 = 1$, $w_2 = 1$, bias $b = -\tfrac{3}{2}$, firing when $w_1 x_1 + w_2 x_2 + b > 0$.
 >
 > | $x_1$ | $x_2$ | $\text{net} = x_1 + x_2 - 1.5$ | output |
 > |---|---|---|---|
@@ -59,7 +59,25 @@ Read that result carefully, because it is easy to oversell. It is an existence t
 > | 1 | 0 | $-0.5$ | 0 |
 > | 1 | 1 | $+0.5$ | 1 |
 >
-> One line does AND perfectly. Try the same for XOR and you will fail: the four points cannot be split by any single line, so XOR needs a hidden layer to first remap the inputs into a separable space.
+> One line does AND perfectly. No single line can do XOR, so it needs a hidden layer.
+
+> [!example] XOR with one hidden layer
+> XOR is true when exactly one input is 1. Put another way, it means "at least one input is 1, but not both." That takes two hidden units and an output unit, all using 0/1 thresholds:
+>
+> - **$z_1$, at least one (OR):** fires when $x_1 + x_2 - 0.5 > 0$
+> - **$z_2$, both (AND):** fires when $x_1 + x_2 - 1.5 > 0$
+> - **Output, the first but not the second:** fires when $z_1 - z_2 - 0.5 > 0$
+>
+> Before you read the table, predict which two inputs the hidden layer sends to the same point.
+>
+> | $x_1$ | $x_2$ | $z_1$ | $z_2$ | $z_1 - z_2 - 0.5$ | output |
+> |---|---|---|---|---|---|
+> | 0 | 0 | 0 | 0 | $-0.5$ | 0 |
+> | 0 | 1 | 1 | 0 | $+0.5$ | 1 |
+> | 1 | 0 | 1 | 0 | $+0.5$ | 1 |
+> | 1 | 1 | 1 | 1 | $-0.5$ | 0 |
+>
+> Both inputs that should output 1 land on $(z_1, z_2) = (1, 0)$. The other two land on $(0, 0)$ and $(1, 1)$. Now one line, $z_1 - z_2 = 0.5$, separates the classes. No single line could do that with the original inputs. Here, the weights were chosen by hand. Learning them takes [[cs/deep-learning/backpropagation|backpropagation]] and smooth activations in place of the thresholds, because a hard threshold's slope is zero everywhere except at the jump, where it isn't defined.
 
 ## Related Notes
 
@@ -81,4 +99,4 @@ Read that result carefully, because it is easy to oversell. It is an existence t
 - https://en.wikipedia.org/wiki/Universal_approximation_theorem (Cybenko 1989 and Hornik 1991; existence theorems that do not tell you how to find the weights)
 - https://www.deeplearningbook.org/contents/mlp.html (Goodfellow, Bengio, Courville, *Deep Learning*, ch. 6: deep feedforward networks)
 - https://cs231n.github.io/neural-networks-1/ (Stanford CS231n: neurons as weighted sums plus a nonlinearity, layered into networks)
-- Course framing: CSCE 479/879 (Stephen Scott, UNL), "Basic Artificial Neural Networks" lecture slides
+- University of Nebraska, "Basic Artificial Neural Networks" lecture slides

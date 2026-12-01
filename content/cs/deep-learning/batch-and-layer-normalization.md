@@ -1,5 +1,5 @@
 ---
-title: Normalization, Batch and Layer
+title: Batch and Layer Normalization
 description: What batch normalization and layer normalization actually average over, why one behaves differently at inference and the other does not, and why transformers picked layer norm.
 draft: false
 comments: true
@@ -7,7 +7,8 @@ tags:
   - cs
   - deep-learning
 date: 2026-03-18
-aliases: []
+aliases:
+  - cs/deep-learning/normalization-batch-and-layer
 ---
 
 Every hidden layer in a deep network sees inputs produced by the layers beneath it, and those layers are still learning. The distribution arriving at layer twenty in step one looks nothing like the distribution arriving at step ten thousand. Normalization layers pin that moving target down: rescale each layer's activations to a fixed mean and [[cs/statistics/variance-and-covariance|variance]], then hand the network two learned parameters so it can undo the rescaling wherever the rescaling was a bad idea.
@@ -52,7 +53,7 @@ Batch norm still earns its place in convolutional vision models, where batches a
 - [[cs/deep-learning/regularization-in-deep-learning]], where batch norm's noise shows up as a side-effect regularizer
 - [[cs/deep-learning/attention-and-transformers]], the architecture layer norm became standard in
 - [[cs/deep-learning/recurrent-neural-networks]], the case that motivated layer norm in the first place
-- [[cs/deep-learning/faster-optimizers-and-learning-rate-scheduling]], the warm-up schedules post-LN transformers needed
+- [[cs/deep-learning/optimizers-and-learning-rate-schedules]], the warm-up schedules post-LN transformers needed
 - [[cs/deep-learning/convolutional-neural-networks]], where batch norm remains the common choice
 
 ## Sources
