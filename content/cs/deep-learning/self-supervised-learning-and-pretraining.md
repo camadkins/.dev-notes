@@ -12,16 +12,16 @@ aliases:
   - SSL
 ---
 
-Labels are the expensive part of [[cs/machine-learning/supervised-learning|supervised learning]]. Text, images, audio, and video exist in effectively unlimited quantity; annotated text, images, audio, and video do not. Self-supervised learning is the move that makes the unlabeled pile usable: train the model on a task whose answers are already inside the data, then keep the representation and throw the task away.
+Labels are the expensive part of [[cs/machine-learning/supervised-learning|supervised learning]]. Text, images, audio, and video exist in effectively unlimited quantity; annotated text, images, audio, and video do not. Self-supervised learning is the move that makes the unlabeled pile usable: train the model on a task whose answers are already inside the data, then reuse what it learned. Many methods keep the representation and drop the task. Next-token models can also use the task itself, because predicting the next token over and over is how they write text.
 
 > [!note] The idea
-> Self-supervised learning trains a model on a task using the data itself to generate supervisory signals, rather than relying on externally-provided labels. The pretext task is disposable scaffolding. Nobody cares whether a model can guess a deleted word or tell two crops of the same photo apart. What matters is that succeeding at a well-chosen pretext task is impossible without building the representation you actually wanted, and that representation transfers.
+> Self-supervised learning trains a model on a task using the data itself to generate supervisory signals, rather than relying on externally-provided labels. For many methods, the pretext task is disposable scaffolding. Nobody needs a model that guesses deleted words or tells two crops of the same photo apart. Next-token prediction is different, because the same task is also used to generate text. Either way, what makes pretraining work is that succeeding at a well-chosen pretext task is impossible without building the representation you actually wanted, and that representation transfers.
 
 ## The two-step shape
 
 The paradigm has a fixed structure. First the model solves an auxiliary or pretext task using pseudo-labels, labels generated automatically from the data rather than annotated by a person, which initializes the model parameters. Then the actual task is performed with supervised or unsupervised learning on top of those parameters. Tasks are designed so that solving them requires capturing essential features or relationships in the data, typically by augmenting or transforming the input to create pairs of related samples, one serving as input and the other as the supervisory signal.
 
-That second phase is [[cs/deep-learning/transfer-learning|transfer learning]] by another name, and it is where the economics change. Pretraining is done once, expensively, on [[cs/law/gdpr-as-it-reaches-us-engineers|a giant unlabeled corpus]]. Fine-tuning is done many times, cheaply, on whatever small labeled dataset a particular problem happens to have.
+That second phase is [[cs/deep-learning/transfer-learning|transfer learning]] by another name, and it is where the economics change. Pretraining is done once, expensively, on a giant unlabeled corpus. (If the corpus includes personal data, [[cs/law/gdpr-as-it-reaches-us-engineers|GDPR may apply]].) Fine-tuning is done many times, cheaply, on whatever small labeled dataset a particular problem happens to have.
 
 ## Masked language modeling
 
@@ -39,6 +39,25 @@ The payoff is architectural reuse. A task head is necessary for pretraining but 
 
 The historical contrast is with context-free embeddings. Word2vec or GloVe generate a single vector per vocabulary word, so "running" gets the same representation in "He is running a company" and "He is running a marathon". BERT, pretrained bidirectionally on a plain text corpus, produces a different [[cs/deep-learning/embeddings|contextual embedding]] in each sentence.
 
+## Next-token prediction
+
+GPT-style models use a simpler task: read the text so far and predict the next token. No tokens have to be hidden, because the text already holds the answer. The target at each position is the token that comes after it.
+
+> [!example] One sentence, three predictions
+> For `my` `dog` `is` `cute`:
+>
+> | the model can see | it must predict |
+> |---|---|
+> | `my` | `dog` |
+> | `my dog` | `is` |
+> | `my dog is` | `cute` |
+>
+> The loss at each position is $-\ln P(\text{correct next token})$, so it grows as the model gives the right token a lower probability. If the model gives `cute` a probability of 0.25, that position's loss is $-\ln 0.25 \approx 1.39$. Adding up these losses and minimizing the total is [[cs/statistics/maximum-likelihood-estimation|maximum likelihood]]: it makes the training text as probable as possible under the model.
+
+Training computes all of these predictions in one pass. That only works because a [[cs/deep-learning/attention-and-transformers|causal mask]] stops each position from looking ahead. Without it, the model could copy the answer from the next position and learn very little.
+
+The main difference from masked prediction is what the model can see. A masked model uses context on both sides, so it learns to fill gaps. A next-token model only sees what came before. That's also the situation when it writes text: it predicts a token, adds it to the end, and repeats.
+
 ## Contrastive objectives
 
 Text has an obvious pretext task because deleting a word leaves an unambiguous target. Images do not. The dominant answer there is contrastive: instead of predicting content, predict which things go together.
@@ -49,7 +68,14 @@ SimCLR (Chen, Kornblith, Norouzi, and Hinton, 2020) stripped this down to essent
 
 The numbers make the label-efficiency case concretely. A linear classifier trained on SimCLR's self-supervised representations reached 76.5% top-1 accuracy on ImageNet, a 7% relative improvement over the previous state of the art, matching the performance of a supervised ResNet-50. Fine-tuned on only 1% of the labels, it reached 85.8% top-5 accuracy, outperforming AlexNet with 100 times fewer labels.
 
-Not every method needs negatives. Non-contrastive self-supervised learning uses only positive examples and, counterintuitively, converges on [[cs/math/convexity-and-optimization-basics|a useful local minimum]] rather than collapsing to the trivial zero-loss solution of calling everything positive. Making that work requires an extra predictor on the online side that does not backpropagate on the target side, which is an odd-looking constraint until you see it as the thing preventing collapse.
+Not every method needs negatives. Non-contrastive self-supervised learning uses only positive examples and, counterintuitively, converges on [[cs/math/convexity-and-optimization-basics|a useful local minimum]] rather than collapsing to the trivial zero-loss solution of calling everything positive.
+
+BYOL is a good example. It uses two networks and two augmented views of the same image:
+
+- The **online** network sees one view. It has an extra part, called the predictor, that tries to predict the target network's output. It's the only network trained by gradient descent.
+- The **target** network sees the other view and provides the answer to match. No gradients flow into it. Its weights are a slow-moving average of the online network's weights.
+
+A collapsed model, with the same output for every image, would still have zero loss, so the objective alone doesn't rule collapse out. In BYOL's experiments, it didn't happen. The authors think the predictor and the slow-moving target work together to prevent it, but they present that as a hypothesis.
 
 ## Where reconstruction fits
 
@@ -61,7 +87,8 @@ Training an [[cs/deep-learning/autoencoders|autoencoder]] is intrinsically self-
 - [[cs/deep-learning/autoencoders]], reconstruction as the earliest self-supervised objective
 - [[cs/deep-learning/embeddings]], the representations pretraining is trying to produce
 - [[cs/deep-learning/tokenization-and-subword-units]], the vocabulary masked language modeling predicts over
-- [[cs/deep-learning/attention-and-transformers]], the architecture BERT pretrains
+- [[cs/deep-learning/attention-and-transformers]], the architecture behind both masked and next-token pretraining
+- [[cs/statistics/maximum-likelihood-estimation]], what next-token training maximizes
 - [[cs/machine-learning/unsupervised-learning]], the wider family of label-free methods
 - [[cs/machine-learning/supervised-learning]], the labeled regime this exists to economize on
 - [[cs/deep-learning/meta-learning]], a different route to learning from little labeled data
@@ -70,4 +97,6 @@ Training an [[cs/deep-learning/autoencoders|autoencoder]] is intrinsically self-
 
 - "Self-supervised learning," Wikipedia. https://en.wikipedia.org/wiki/Self-supervised_learning . Supports the definition of the paradigm, the two-step pretext-then-task structure with pseudo-labels, the augmentation-pairs framing, the contrastive loss definition, non-contrastive learning and its predictor requirement, and autoassociative self-supervision via autoencoders.
 - "BERT (language model)," Wikipedia. https://en.wikipedia.org/wiki/BERT_%28language_model%29 . Supports masked token prediction and next sentence prediction, the 15% selection and 80/10/10 replacement rule, the dataset shift rationale, the "my dog is cute" worked example and 30,000-dimensional vocabulary output, head replacement for downstream fine-tuning, and the contrast with context-free word2vec and GloVe embeddings.
+- "Causal language modeling," Hugging Face Transformers documentation. https://huggingface.co/docs/transformers/en/tasks/language_modeling . Supports next-token prediction, causal models attending only to tokens on the left, and GPT-2 as an example.
+- Jean-Bastien Grill et al., "Bootstrap Your Own Latent: A New Approach to Self-Supervised Learning," arXiv:2006.07733. https://arxiv.org/abs/2006.07733 . Supports the online and target networks, the predictor, stopping gradients into the target, the slow-moving average, and how collapse is avoided being a hypothesis.
 - Ting Chen, Simon Kornblith, Mohammad Norouzi, and Geoffrey Hinton, "A Simple Framework for Contrastive Learning of Visual Representations," arXiv:2002.05709. https://arxiv.org/abs/2002.05709 . Supports SimCLR removing specialized architectures and memory banks, the three findings on augmentation composition, the learnable nonlinear projection, batch size and training length, and the 76.5% linear-evaluation and 85.8% top-5 with 1% labels results.

@@ -67,4 +67,4 @@ The loss function is where you encode what "wrong" means for your problem. Squar
 - https://en.wikipedia.org/wiki/Hinge_loss (hinge loss formula and its use for maximum-margin classification, notably SVMs)
 - https://cs231n.github.io/linear-classify/ (hinge/SVM loss vs softmax cross-entropy as the two common classification losses)
 - https://www.deeplearningbook.org/contents/ml.html (Goodfellow, Bengio, Courville, *Deep Learning*, ch. 5: loss minimization, capacity, and generalization framing)
-- Course framing: CSCE 479/879 (Stephen Scott, UNL), "Regularization and Performance Evaluation" lecture slides
+- "Regularization and Performance Evaluation" lecture slides

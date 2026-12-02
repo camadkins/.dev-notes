@@ -63,4 +63,4 @@ The **area under the curve (AUC)** compresses the curve into one threshold-free 
 - https://en.wikipedia.org/wiki/Precision_and_recall (precision as fraction of retrieved instances that are relevant, positive predictive value; recall as fraction of relevant instances retrieved, sensitivity; suitability for imbalanced data)
 - https://en.wikipedia.org/wiki/F-score (F1 as the harmonic mean of precision and recall; $F_\beta$ weighting)
 - https://en.wikipedia.org/wiki/Receiver_operating_characteristic (ROC as TPR vs FPR across threshold settings; AUC as the probability a random positive is ranked above a random negative)
-- Course framing: CSCE 479/879 (Stephen Scott, UNL), "Regularization and Performance Evaluation" lecture slides (the 20-positives-in-1000 accuracy example; confusion matrices, ROC, and precision-recall as richer views than a single error rate)
+- "Regularization and Performance Evaluation" lecture slides (the 20-positives-in-1000 accuracy example; confusion matrices, ROC, and precision-recall as richer views than a single error rate)

@@ -50,7 +50,7 @@ $$\text{Strong IH: } \forall j \in [n_0, k],\; P(j) \implies P(k+1)$$
 > *Inductive step*: Assume every integer $j$ with $2 \leq j \leq k$ is a product of primes. Consider $k + 1$. If it's prime, done. If not, then $k + 1 = a \cdot b$ where $2 \leq a, b \leq k$. By the strong IH, both $a$ and $b$ are products of primes, so $k + 1$ is as well. QED.
 
 > [!tip]
-> Use strong induction whenever your recursive structure doesn't just depend on the "previous" case. Divide-and-conquer algorithms (merge sort splits in half, not just peeling off one element) naturally call for strong induction in their correctness proofs.
+> Use strong induction whenever your recursive structure doesn't just depend on the "previous" case. Divide-and-conquer algorithms (merge sort splits in half rather than peeling off one element) naturally call for strong induction in their correctness proofs.
 
 ## Structural Induction
 
@@ -78,7 +78,7 @@ This directly mirrors how recursive functions process [[cs/pl/parametric-polymor
 
 ## CS Proof Patterns
 
-**Loop invariants.** Induction on iteration count proves that a loop maintains a property. The base case is the state before the first iteration; the step shows that if the invariant holds at iteration $k$, it holds at $k+1$. This is how you prove that a while loop in an algorithm actually computes what you claim it does.
+**[[cs/dsa/loop-invariant|Loop invariants]].** Induction on iteration count proves that a loop maintains a property. The base case is the state before the first iteration; the step shows that if the invariant holds at iteration $k$, it holds at $k+1$. This is how you prove that a while loop in an algorithm actually computes what you claim it does.
 
 **Algorithm correctness.** For [[cs/dsa/divide-and-conquer|divide-and-conquer]] or recursive algorithms, strong induction on input size shows that if the algorithm is correct on all inputs smaller than $n$, it is correct on input $n$.
 

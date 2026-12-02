@@ -13,7 +13,7 @@ aliases: []
 
 On the boat, off watch is the time that is yours. You have stood your hours, the systems are someone else's problem for a while, and you get to do the things that keep you human: watch a movie, read, think about something other than the mission. This is the part of the garden for that.
 
-Three rooms off this passageway. Each is its own logbook, held to the same standard as the rest of the garden.
+Six rooms off this passageway. Each is its own logbook, held to the same standard as the rest of the garden.
 
 ### Rooms
 
@@ -22,6 +22,7 @@ Three rooms off this passageway. Each is its own logbook, held to the same stand
 - [[off-watch/books/index|The Ship's Library]] - books read and worth reading, with the take and the lesson.
 - [[off-watch/dnd/index|Dungeons & Dragons]] - campaigns, sessions, characters, and lore, kept as a connected wiki.
 - [[off-watch/games/index|The Mess Table]] - cards and board games, with house rules, strategy, and a running score log.
+- [[off-watch/bowling/index|The Lanes]] - bowling scores, averages, and high games.
 
 ### Why it is here
 

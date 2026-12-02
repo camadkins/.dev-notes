@@ -29,7 +29,7 @@ The **test set** is the one dataset that influenced nothing. It is independent o
 
 ## Why Leakage Ruins the Estimate
 
-The failure mode is always the same: information flows from evaluation data into the model, and the evaluation becomes flattery. Testing on training data is the blatant version, but the subtle versions bite harder. Tuning hyperparameters against the test set is training on it, one bit at a time. If you augment data by duplicating and transforming instances, the copies of one original must not straddle the train/test boundary, or the model is being tested on near-duplicates of what it studied (a warning straight from the course slides). The estimator only means something if the test set stayed clean.
+The failure mode is always the same: information flows from evaluation data into the model, and the evaluation becomes flattery. Testing on training data is the blatant version, but the subtle versions bite harder. Tuning hyperparameters against the test set is training on it, one bit at a time. If you augment data by duplicating and transforming instances, the copies of one original must not straddle the train/test boundary, or the model is being tested on near-duplicates of what it studied. The estimator only means something if the test set stayed clean.
 
 ## When Data Is Scarce: Cross-Validation
 
@@ -52,4 +52,4 @@ A three-way split costs data, and with a small dataset a single small validation
 - https://en.wikipedia.org/wiki/Training,_validation,_and_test_data_sets (roles of the three sets; validation as unbiased evaluation during hyperparameter tuning; rising validation error as an overfitting signal; test set independent but same distribution)
 - https://cs231n.github.io/classification/ (validation set as a fake test set for hyperparameter tuning; evaluate on the test set only a single time, at the very end; cross-validation when validation data is small)
 - https://en.wikipedia.org/wiki/Cross-validation_%28statistics%29 ($k$-fold procedure: partition into $k$ folds, rotate the held-out fold, average)
-- Course framing: CSCE 479/879 (Stephen Scott, UNL), "Regularization and Performance Evaluation" lecture slides (don't test on the training set; augmentation duplicates must not span splits; $k$-fold CV with paired $t$ tests)
+- "Regularization and Performance Evaluation" lecture slides (don't test on the training set; augmentation duplicates must not span splits; $k$-fold CV with paired $t$ tests)

@@ -81,7 +81,7 @@ The complete graph $K_n$ for $n \geq 3$ always has a Hamilton circuit, in fact $
 
 **Trees**: a connected acyclic graph on $n$ vertices has exactly $n - 1$ edges. Removing any edge disconnects it; adding any edge creates a cycle. Trees are the natural recursion structure for divide-and-conquer and hierarchical data (file systems, DOM trees, ASTs).
 
-**Bipartite characterization**: a graph is bipartite if and only if it contains no odd-length cycle. Bipartite graphs model matching problems like job assignments and resource allocation; the Hungarian algorithm solves maximum matching in polynomial time.
+**Bipartite characterization**: a graph is bipartite if and only if it contains no odd-length cycle. Bipartite graphs model matching problems like job assignments and resource allocation. [[cs/dsa/bipartite-matching|Maximum bipartite matching]] finds the most pairs, and the Hungarian algorithm solves the weighted version, the assignment problem, in polynomial time.
 
 ## Special Graph Families
 
@@ -90,7 +90,7 @@ The complete graph $K_n$ for $n \geq 3$ always has a Hamilton circuit, in fact $
 
 ## Network Flow
 
-Given a directed graph with edge capacities, the **max-flow min-cut theorem** states that the maximum flow from source $s$ to sink $t$ equals the minimum capacity of any $s$-$t$ cut. This result connects combinatorial optimization to graph structure and underpins algorithms like Ford-Fulkerson and Edmonds-Karp. It shows up in everything from network bandwidth allocation to image segmentation.
+Given a directed graph with edge capacities (a [[cs/dsa/flow-networks|flow network]]), the **[[cs/dsa/max-flow-min-cut-theorem|max-flow min-cut theorem]]** states that the maximum flow from source $s$ to sink $t$ equals the minimum capacity of any $s$-$t$ cut. This result connects combinatorial optimization to graph structure and underpins algorithms like [[cs/dsa/ford-fulkerson|Ford-Fulkerson]] and [[cs/dsa/edmonds-karp|Edmonds-Karp]]. It shows up in everything from network bandwidth allocation to image segmentation.
 
 ## Related Notes
 

@@ -12,7 +12,7 @@ aliases:
   - ML
 ---
 
-The fundamentals of machine learning, built from the University of Nebraska CSCE 479/879 course. This section is the roots. It covers what learning from data means, the paradigms, and the training and evaluation machinery that every model shares, from a linear regression to a deep network. The [[cs/deep-learning/index|deep learning]] section grows out of these ideas, and each note there links back to the fundamental it depends on.
+The fundamentals of machine learning. This section is the roots. It covers what learning from data means, the paradigms, and the training and evaluation machinery that every model shares, from a linear regression to a deep network. The [[cs/deep-learning/index|deep learning]] section grows out of these ideas, and each note there links back to the fundamental it depends on.
 
 ### Start here
 

@@ -41,7 +41,7 @@ const FOLDER_SECTION: [string, string][] = [
   ["cs/security", "security"], ["cs/networking", "networking"], ["cs/cisco", "cisco"], ["cs/resources", "resources"],
   ["cs/standards", "standards"], ["cs/law", "law"], ["cs/forensics", "forensics"],
   ["off-watch/books", "books"], ["off-watch/media", "media"], ["off-watch/golf", "golf"],
-  ["off-watch/games", "games"], ["off-watch/dnd", "dnd"], ["off-watch", "off-watch"],
+  ["off-watch/games", "games"], ["off-watch/dnd", "dnd"], ["off-watch/bowling", "bowling"], ["off-watch", "off-watch"],
   ["meta", "meta"], ["cs", "cs"],
 ];
 

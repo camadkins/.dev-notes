@@ -15,6 +15,10 @@ DS&A studies how to represent data and design algorithms that scale. The notes b
 
 ### Foundations
 
+- [[cs/dsa/problem-instance|Problem and Instance]] - the split every complexity claim is stated over
+- [[cs/dsa/decision-search-and-optimization-problems|Decision, Search & Optimization Problems]] - sorting problems by answer shape
+- [[cs/dsa/algorithm-correctness|Algorithm Correctness]] - partial correctness, termination, and why testing is not proof
+- [[cs/dsa/loop-invariant|Loop Invariant]] - initialization, maintenance, termination
 - [[cs/dsa/recursion|Recursion]] - recursive thinking, base cases, stack frames
 - [[cs/dsa/functions|Functions]] - abstraction, composition, parameter passing
 - [[cs/dsa/pass-by-value-and-pass-by-reference|Pass by Value & Reference]]
@@ -33,6 +37,7 @@ DS&A studies how to represent data and design algorithms that scale. The notes b
 - [[cs/dsa/amortized-analysis-methods|Amortized Analysis]]
 - [[cs/dsa/recurrence-relations|Recurrence Relations]]
 - [[cs/dsa/recurrences-master-theorem|Master Theorem]]
+- [[cs/dsa/combinatorial-explosion|Combinatorial Explosion]] - why exhaustive methods fail at modest sizes
 
 ### Linear Data Structures
 
@@ -83,6 +88,10 @@ DS&A studies how to represent data and design algorithms that scale. The notes b
 - [[cs/dsa/graph-representations|Representations]] - [[cs/dsa/adjacency-list|Adjacency List]] - [[cs/dsa/adjacency-matrix|Adjacency Matrix]]
 - [[cs/dsa/graph-traversals-bfs-dfs|Traversals (BFS & DFS)]] - [[cs/dsa/breadth-first-search-algorithms|BFS]] - [[cs/dsa/depth-first-search-algorithms|DFS]]
 - [[cs/dsa/dijkstras-algorithm|Dijkstra's Algorithm]] - [[cs/dsa/floyd-warshall|Floyd-Warshall]]
+- [[cs/dsa/edge-relaxation|Edge Relaxation]] - [[cs/dsa/bellman-ford|Bellman-Ford]] - [[cs/dsa/shortest-paths-in-a-dag|Shortest Paths in a DAG]] - [[cs/dsa/difference-constraints|Difference Constraints]]
+- [[cs/dsa/all-pairs-shortest-paths|All-Pairs Shortest Paths]] - [[cs/dsa/min-plus-matrix-multiplication|Min-Plus Matrix Multiplication]] - [[cs/dsa/johnsons-algorithm|Johnson's Algorithm]] - [[cs/dsa/transitive-closure|Transitive Closure]]
+- [[cs/dsa/flow-networks|Flow Networks]] - [[cs/dsa/residual-networks-and-augmenting-paths|Residual Networks]] - [[cs/dsa/max-flow-min-cut-theorem|Max-Flow Min-Cut]]
+- [[cs/dsa/ford-fulkerson|Ford-Fulkerson]] - [[cs/dsa/edmonds-karp|Edmonds-Karp]] - [[cs/dsa/bipartite-matching|Bipartite Matching]]
 - [[cs/dsa/minimum-spanning-trees-kruskal-prim|Minimum Spanning Trees]] - [[cs/dsa/kruskals-algorithm|Kruskal's]] - [[cs/dsa/prims-algorithm|Prim's]]
 - [[cs/dsa/topological-sorting|Topological Sorting]] - [[cs/dsa/disjoint-set|Disjoint Set (Union-Find)]]
 
@@ -101,6 +110,7 @@ DS&A studies how to represent data and design algorithms that scale. The notes b
 
 ### Algorithmic Paradigms
 
+- [[cs/dsa/brute-force-search|Brute Force Search]] - the baseline the others are measured against
 - [[cs/dsa/divide-and-conquer|Divide & Conquer]]
 - [[cs/dsa/dynamic-programming|Dynamic Programming]] - [[cs/dsa/knapsack-problem|Knapsack Problem]]
 - [[cs/dsa/greedy-algorithms|Greedy Algorithms]] - [[cs/dsa/huffman-coding|Huffman Coding]]

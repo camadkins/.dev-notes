@@ -98,6 +98,7 @@ Historically the influence runs wider than the technique. "Ideas from linear pro
 - [[cs/math/linear-algebra-fundamentals|Linear Algebra Fundamentals]] - vectors, half spaces, and the algebra behind basic feasible solutions
 - [[cs/dsa/greedy-algorithms|Greedy Algorithms]] - a different local-improvement strategy, without the polytope guarantee that makes simplex terminate correctly
 - [[cs/dsa/dynamic-programming|Dynamic Programming]] - the other standard route from an exponential search space to a tractable one
+- [[cs/dsa/max-flow-min-cut-theorem|Max-Flow Min-Cut Theorem]] - maximum flow and minimum cut written as a primal and its dual
 - [[cs/math/graph-theory|Graph Theory]] - the source of the flow, matching, and covering problems LP relaxations attack
 
 ## Sources

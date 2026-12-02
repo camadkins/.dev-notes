@@ -1,6 +1,6 @@
 ---
 title: Recurrent Neural Networks
-description: Networks with a feedback loop that carry state across a sequence, why their gradients vanish over long spans, and how LSTM and GRU gates fix it.
+description: Networks with a feedback loop that carry state across a sequence, why their gradients vanish over long spans, and how LSTM and GRU gates help.
 draft: false
 comments: true
 tags:
@@ -36,16 +36,42 @@ Gradients flowing backward through long paths get multiplied by roughly the same
 
 ## LSTM: learning what to remember
 
-The Long Short-Term Memory cell, introduced by Hochreiter and Schmidhuber in 1997, splits the state in two: a short-term state h(t) and a long-term cell state c(t). Three learned gates, each a sigmoid layer reading x(t) and h(t-1), control the flow. The forget gate (a later refinement, added around 2000) decides what to erase from c(t-1), the input gate decides what new information to write, and the output gate decides what part of the long-term state becomes the output h(t). Because the cell state is updated additively rather than being squashed through an activation at every step, gradients can flow across long spans without dying, and the network learns from data what is worth remembering.
+The Long Short-Term Memory cell, introduced by Hochreiter and Schmidhuber in 1997, splits the state in two: a short-term state h(t) and a long-term cell state c(t). Three learned gates, each a sigmoid layer reading x(t) and h(t-1), control the flow. The forget gate (a later refinement, added around 2000) decides what to erase from c(t-1), the input gate decides what new information to write, and the output gate decides what part of the long-term state becomes the output h(t).
+
+Each gate has its own weights and outputs numbers between 0 and 1. The cell also proposes new content, called the candidate:
+
+$$\tilde{c}(t) = \tanh\big(W_c\, x(t) + U_c\, h(t-1) + b_c\big)$$
+
+$W_c$ and $U_c$ are learned weights for the input and the previous output, and $b_c$ is a learned bias. In the GRU equations below, $W_h$, $U_h$, and $b_h$ have the same jobs.
+
+Then the gates decide how much of the old memory to keep, how much of the candidate to add, and how much of the result to output:
+
+$$c(t) = f(t) \odot c(t-1) + i(t) \odot \tilde{c}(t), \qquad h(t) = o(t) \odot \tanh\big(c(t)\big)$$
+
+Here $f$, $i$, and $o$ are the forget, input, and output gates, and $\odot$ means multiply element by element. The name is easy to misread: a forget gate near 1 *keeps* the old memory, and one near 0 erases it.
+
+> [!example] Same memory, two forget gates
+> Let the old memory be $c(t-1) = 2$, the candidate $-1$, and the input gate 0.1.
+>
+> - **Forget gate 0.9:** $c(t) = 0.9(2) + 0.1(-1) = 1.7$. Most of the memory survives.
+> - **Forget gate 0.1:** $c(t) = 0.1(2) + 0.1(-1) = 0.1$. Almost all of it is gone.
+
+The forget gate also controls the gradient. Along the direct path from $c(t)$ back to $c(t-1)$, the gradient is multiplied by $f(t)$. When the gate stays near 1, the gradient can travel a long way: over 50 steps, $0.99^{50} \approx 0.61$ of it is left. At 0.5, almost nothing is left. So an LSTM can keep a gradient path open, but that isn't guaranteed. When the network chooses to forget something, that path's gradient shrinks too. The network learns from data what is worth remembering.
 
 ## GRU: the simplified gate
 
-The Gated Recurrent Unit came out of Cho et al.'s 2014 work on RNN encoder-decoders for machine translation. It merges the LSTM's cell state and hidden state into one vector and collapses the forget and input gates into a single update gate z(t): whatever fraction of the old state is kept, one minus that fraction of the new candidate is added. A reset gate r(t) controls how much of the previous state feeds the candidate. Fewer parameters, similar performance in many settings, same core trick of gated additive memory.
+The Gated Recurrent Unit came out of Cho et al.'s 2014 work on RNN encoder-decoders for machine translation. It merges the LSTM's cell state and hidden state into one vector and collapses the forget and input gates into a single update gate z(t): whatever fraction of the old state is kept, one minus that fraction of the new candidate is added. A reset gate r(t) controls how much of the previous state feeds the candidate:
+
+$$\tilde{h}(t) = \tanh\big(W_h\, x(t) + U_h\,(r(t) \odot h(t-1)) + b_h\big)$$
+
+$$h(t) = \big(1 - z(t)\big) \odot h(t-1) + z(t) \odot \tilde{h}(t)$$
+
+The two gates do different jobs. The reset gate decides how much of the past goes into the *new* content, and the update gate decides how much of that content replaces the old state. With an old state of 2, a candidate of $-1$, and $z = 0.25$, the new state is $0.75(2) + 0.25(-1) = 1.25$. Some sources swap $z$ and $1 - z$, so check which one multiplies the old state. Fewer parameters, similar performance in many settings, same core trick of gated additive memory.
 
 > [!example] Sequence to vector in practice
 > Sentiment analysis of a movie review is the classic sequence-to-vector setup: feed the review through the RNN one token at a time (each token converted to a vector by an [[cs/deep-learning/embeddings|embedding]] layer), ignore the intermediate outputs, and read the final state as a summary of the whole review, which a last layer maps to a sentiment score.
 
-Recurrence had a strong run in NLP, then attention mechanisms and the transformer architecture (attention without recurrence) took over the state of the art, partly because transformers train faster and suffer less from vanishing gradients. The gated-memory idea still matters: it is the cleanest illustration of how an architectural change, not more data, solved a fundamental optimization failure in the [[cs/history/deep-learning-revolution|deep learning era]].
+Recurrence had a strong run in NLP, then attention mechanisms and the transformer architecture (attention without recurrence) took over the state of the art, partly because transformers train faster and suffer less from vanishing gradients. The gated-memory idea still matters: it is the cleanest illustration of how an architectural change, not more data, eased a fundamental optimization problem in the [[cs/history/deep-learning-revolution|deep learning era]].
 
 ## Related Notes
 
@@ -63,6 +89,6 @@ Recurrence had a strong run in NLP, then attention mechanisms and the transforme
 - Goodfellow, Bengio, Courville, *Deep Learning*, Chapter 10: Sequence Modeling: Recurrent and Recursive Nets. https://www.deeplearningbook.org/contents/rnn.html . Supports the recurrent computation with shared parameters across time steps, backpropagation through time on the unrolled graph, the long-term dependency (vanishing/exploding gradient) challenge, and gated architectures (LSTM, GRU) as the response.
 - "Recurrent neural network," Wikipedia. https://en.wikipedia.org/wiki/Recurrent_neural_network . Supports RNNs processing variable-length sequences via hidden state, the unrolling view, and the encoder-decoder application to machine translation.
 - "Vanishing gradient problem," Wikipedia. https://en.wikipedia.org/wiki/Vanishing_gradient_problem . Supports the identification of the problem in Hochreiter's 1991 diploma thesis, exponential shrinking of backpropagated gradients over long paths, and gradient clipping as a mitigation for explosions.
-- "Long short-term memory," Wikipedia. https://en.wikipedia.org/wiki/Long_short-term_memory . Supports the LSTM's introduction by Hochreiter and Schmidhuber in 1997, the input/output gate structure with the forget gate added circa 2000, the cell-state and hidden-state split, and the gates' role in preserving gradient flow.
+- "Long short-term memory," Wikipedia. https://en.wikipedia.org/wiki/Long_short-term_memory . Supports the LSTM's introduction by Hochreiter and Schmidhuber in 1997, the input/output gate structure with the forget gate added circa 2000, the cell-state and hidden-state split, the gate, candidate, cell-state and output equations, and the gates' role in preserving gradient flow.
 - Cho et al., "Learning Phrase Representations using RNN Encoder-Decoder for Statistical Machine Translation" (2014). https://arxiv.org/abs/1406.1078 . Supports the 2014 origin of the gated hidden unit that became the GRU, inside an RNN encoder-decoder for machine translation.
-- "Gated recurrent unit," Wikipedia. https://en.wikipedia.org/wiki/Gated_recurrent_unit . Supports the GRU's 2014 introduction by Kyunghyun Cho and colleagues, its update/reset gate structure, and its having fewer parameters than the LSTM.
+- "Gated recurrent unit," Wikipedia. https://en.wikipedia.org/wiki/Gated_recurrent_unit . Supports the GRU's 2014 introduction by Kyunghyun Cho and colleagues, its update/reset gate structure and equations, and its having fewer parameters than the LSTM.
