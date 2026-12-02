@@ -79,4 +79,4 @@ Hidden-layer activations and output-layer activations answer different questions
 - https://proceedings.mlr.press/v15/glorot11a.html (Glorot, Bordes, Bengio, "Deep Sparse Rectifier Neural Networks," 2011)
 - https://proceedings.mlr.press/v9/glorot10a.html (Glorot and Bengio, "Understanding the difficulty of training deep feedforward neural networks," 2010: sigmoid saturation in deep nets)
 - https://cs231n.github.io/neural-networks-1/ (Stanford CS231n: sigmoid, tanh, ReLU, and their tradeoffs)
-- University of Nebraska, "Basic Artificial Neural Networks" lecture slides
+- "Basic Artificial Neural Networks" lecture slides

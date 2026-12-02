@@ -75,4 +75,4 @@ That standard normal target is called the prior, and it's what organizes the lat
 - https://en.wikipedia.org/wiki/Variational_autoencoder (VAE as a generative model, Gaussian latent, KL regularizer to a standard normal prior)
 - https://www.deeplearningbook.org/contents/autoencoders.html (Goodfellow, Bengio, Courville, *Deep Learning*, ch. 14: autoencoders, how too much capacity lets even a one-dimensional code memorize, regularized autoencoders, the manifold view)
 - https://en.wikipedia.org/wiki/Principal_component_analysis (the variance-maximizing linear projection a linear square-loss autoencoder recovers)
-- University of Nebraska, "Autoencoders, GANs, and Diffusion Models" lecture slides
+- "Autoencoders, GANs, and Diffusion Models" lecture slides

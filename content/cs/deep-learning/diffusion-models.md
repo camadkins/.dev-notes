@@ -81,4 +81,4 @@ Starting from noise is what puts diffusion in the same family as the [[cs/deep-l
 - https://en.wikipedia.org/wiki/Diffusion_model (forward and reverse Markov chains, the variance schedule, U-Net denoiser, connection to thermodynamic diffusion)
 - https://arxiv.org/abs/1505.04597 (Ronneberger, Fischer & Brox, 2015, "U-Net": the encoder-decoder-with-skip-connections architecture used as the denoiser)
 - https://www.deeplearningbook.org/contents/generative_models.html (Goodfellow, Bengio, Courville, *Deep Learning*, ch. 20: deep generative models, the family diffusion belongs to)
-- University of Nebraska, "Autoencoders, GANs, and Diffusion Models" lecture slides
+- "Autoencoders, GANs, and Diffusion Models" lecture slides

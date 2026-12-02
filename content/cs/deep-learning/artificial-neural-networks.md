@@ -99,4 +99,4 @@ Read that result carefully, because it is easy to oversell. It is an existence t
 - https://en.wikipedia.org/wiki/Universal_approximation_theorem (Cybenko 1989 and Hornik 1991; existence theorems that do not tell you how to find the weights)
 - https://www.deeplearningbook.org/contents/mlp.html (Goodfellow, Bengio, Courville, *Deep Learning*, ch. 6: deep feedforward networks)
 - https://cs231n.github.io/neural-networks-1/ (Stanford CS231n: neurons as weighted sums plus a nonlinearity, layered into networks)
-- University of Nebraska, "Basic Artificial Neural Networks" lecture slides
+- "Basic Artificial Neural Networks" lecture slides

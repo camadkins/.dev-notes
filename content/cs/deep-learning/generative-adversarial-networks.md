@@ -81,4 +81,4 @@ Because the generator maps a smooth noise space into data space, that latent spa
 - https://en.wikipedia.org/wiki/Generative_adversarial_network (generator vs discriminator, the minimax objective, Nash equilibrium, mode collapse, DCGAN latent arithmetic)
 - https://arxiv.org/abs/2301.13188 (Carlini et al., 2023, "Extracting Training Data from Diffusion Models": training images also extracted from GANs trained on CIFAR-10)
 - https://www.deeplearningbook.org/contents/generative_models.html (Goodfellow, Bengio, Courville, *Deep Learning*, ch. 20: GANs among deep generative models, the game-theoretic framing)
-- University of Nebraska, "Autoencoders, GANs, and Diffusion Models" lecture slides
+- "Autoencoders, GANs, and Diffusion Models" lecture slides

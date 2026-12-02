@@ -37,7 +37,7 @@ As model complexity grows, bias falls and variance rises, so total expected erro
 - **More data helps.** [[cs/statistics/law-of-large-numbers|Variance shrinks as training sets grow, because idiosyncrasies average out]]; with enough data you can afford a more complex model.
 - **Constrain the model when data is scarce.** [[cs/deep-learning/regularization-in-deep-learning|Regularization, early stopping, and smaller architectures]] all trade a little bias for a large cut in variance. That trade is often favorable.
 
-One honest caveat: the clean U shape is the classical picture, and it is a property of squared-error analysis and model families you can order by complexity. It remains the right first mental model, and it is the one this course (and most of practice) reasons with.
+One honest caveat: the clean U shape is the classical picture, and it is a property of squared-error analysis and model families you can order by complexity. It remains the right first mental model, and it is the one most of practice reasons with.
 
 > [!example]
 > Fit polynomials of degree 1, 2, and 9 to ten noisy points sampled from a quadratic. The line (degree 1) misses the curvature everywhere: high bias, and even its training error is poor. The degree 9 polynomial threads every point exactly, training error zero, but between the points it swings wildly, and a fresh sample from the same quadratic lands nowhere near it: high variance. The quadratic fit has modest training error and the best error on new samples. Nothing about the training scores alone would have told you degree 9 was the worst of the three.
@@ -56,4 +56,4 @@ One honest caveat: the clean U shape is the classical picture, and it is a prope
 - https://en.wikipedia.org/wiki/Bias%E2%80%93variance_tradeoff (decomposition of expected generalization error into bias, variance, and irreducible error from noise in the problem itself; complexity tradeoff)
 - https://en.wikipedia.org/wiki/Overfitting (overfitting as an analysis corresponding too closely to the training data and failing on additional data; extracting residual variation as if it were structure; underfitting as the opposite failure)
 - https://www.deeplearningbook.org/contents/ml.html (Goodfellow, Bengio, Courville, *Deep Learning*, ch. 5: capacity and generalization framing)
-- Course framing: CSCE 479/879 (Stephen Scott, UNL), "Regularization and Performance Evaluation" lecture slides (complexity relative to the problem, polynomial example, larger datasets mitigating overfitting)
+- "Regularization and Performance Evaluation" lecture slides (complexity relative to the problem, polynomial example, larger datasets mitigating overfitting)

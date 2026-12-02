@@ -97,4 +97,4 @@ For the foundations these methods build on, start at [[cs/deep-learning/reinforc
 - [TD-Gammon, Wikipedia](https://en.wikipedia.org/wiki/TD-Gammon)
 - Sutton, R. S. and Barto, A. G., *Reinforcement Learning: An Introduction*, 2nd edition, MIT Press, 2018: [incompleteideas.net/book/the-book.html](http://incompleteideas.net/book/the-book.html)
 
-*Background: University of Nebraska lecture slides on reinforcement learning.*
+*Background: lecture slides on reinforcement learning.*

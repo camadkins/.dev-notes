@@ -104,4 +104,4 @@ That example has no loss and no hidden layer. The next one has both, so you can 
 - https://en.wikipedia.org/wiki/Automatic_differentiation (reverse accumulation / reverse mode, of which backpropagation is a special case)
 - https://en.wikipedia.org/wiki/Chain_rule (the derivative rule the backward pass applies repeatedly)
 - https://www.deeplearningbook.org/contents/mlp.html (Goodfellow, Bengio, Courville, *Deep Learning*, ch. 6: the back-propagation algorithm)
-- University of Nebraska, "Basic Artificial Neural Networks" lecture slides
+- "Basic Artificial Neural Networks" lecture slides

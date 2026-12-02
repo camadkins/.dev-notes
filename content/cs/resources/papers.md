@@ -42,7 +42,7 @@ Every paper below is cited by at least one note in this garden, and the back-lin
 
 ### Training, optimization, and initialization
 
-**[Adam: A Method for Stochastic Optimization](https://arxiv.org/abs/1412.6980)** (2014), Diederik P. Kingma, Jimmy Ba. Cited by [[cs/deep-learning/faster-optimizers-and-learning-rate-scheduling|Faster Optimizers and LR Scheduling]], [[cs/machine-learning/gradient-descent|Gradient Descent]].
+**[Adam: A Method for Stochastic Optimization](https://arxiv.org/abs/1412.6980)** (2014), Diederik P. Kingma, Jimmy Ba. Cited by [[cs/deep-learning/optimizers-and-learning-rate-schedules|Optimizers and LR Schedules]], [[cs/machine-learning/gradient-descent|Gradient Descent]].
 
 **[An overview of gradient descent optimization algorithms](https://arxiv.org/abs/1609.04747)** (2016), Sebastian Ruder. Cited by [[cs/machine-learning/gradient-descent|Gradient Descent]].
 
@@ -56,9 +56,9 @@ Every paper below is cited by at least one note in this garden, and the back-lin
 
 **[On the difficulty of training Recurrent Neural Networks](https://arxiv.org/abs/1211.5063)** (2012), Razvan Pascanu, Tomas Mikolov, Yoshua Bengio. Gradient clipping. Cited by [[cs/deep-learning/vanishing-and-exploding-gradients|Vanishing and Exploding Gradients]].
 
-**[On the importance of initialization and momentum in deep learning](https://proceedings.mlr.press/v28/sutskever13.html)** (2013), Ilya Sutskever, James Martens, George Dahl et al. Cited by [[cs/deep-learning/faster-optimizers-and-learning-rate-scheduling|Faster Optimizers and LR Scheduling]].
+**[On the importance of initialization and momentum in deep learning](https://proceedings.mlr.press/v28/sutskever13.html)** (2013), Ilya Sutskever, James Martens, George Dahl et al. Cited by [[cs/deep-learning/optimizers-and-learning-rate-schedules|Optimizers and LR Schedules]].
 
-**[Super-Convergence: Very Fast Training of Neural Networks Using Large Learning Rates](https://arxiv.org/abs/1708.07120)** (2017), Leslie N. Smith, Nicholay Topin. Cited by [[cs/deep-learning/faster-optimizers-and-learning-rate-scheduling|Faster Optimizers and LR Scheduling]].
+**[Super-Convergence: Very Fast Training of Neural Networks Using Large Learning Rates](https://arxiv.org/abs/1708.07120)** (2017), Leslie N. Smith, Nicholay Topin. Cited by [[cs/deep-learning/optimizers-and-learning-rate-schedules|Optimizers and LR Schedules]].
 
 **[XGBoost: A Scalable Tree Boosting System](https://arxiv.org/abs/1603.02754)** (2016), Tianqi Chen, Carlos Guestrin. Cited by [[cs/machine-learning/decision-trees-and-ensembles|Decision Trees and Ensembles]].
 

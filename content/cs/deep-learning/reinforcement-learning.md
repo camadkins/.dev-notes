@@ -85,4 +85,4 @@ The tabular version has a hard limit: the table needs one entry per state-action
 - [Q-learning, Wikipedia](https://en.wikipedia.org/wiki/Q-learning) (update rule, model-free property, history)
 - Watkins, C. J. C. H. and Dayan, P., "Q-learning," *Machine Learning*, 1992: [link.springer.com/article/10.1007/BF00992698](https://link.springer.com/article/10.1007/BF00992698)
 
-*Background: University of Nebraska lecture slides on reinforcement learning.*
+*Background: lecture slides on reinforcement learning.*

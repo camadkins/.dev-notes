@@ -22,7 +22,7 @@ Cited by [[cs/machine-learning/regression|Regression]] and [[cs/machine-learning
 
 **[Keras](https://keras.io/)**. A deep-learning API whose guides double as readable explanations of training mechanics.
 
-Cited by [[cs/deep-learning/faster-optimizers-and-learning-rate-scheduling|Faster Optimizers and LR Scheduling]], [[cs/deep-learning/transfer-learning|Transfer Learning]].
+Cited by [[cs/deep-learning/optimizers-and-learning-rate-schedules|Optimizers and LR Schedules]], [[cs/deep-learning/transfer-learning|Transfer Learning]].
 
 **[GloVe: Global Vectors for Word Representation](https://nlp.stanford.edu/projects/glove/)**, Stanford NLP. The project page for the GloVe model, with the released vectors and the training code.
 
