@@ -63,7 +63,7 @@ function binarySearch(A, target):
 
 ## Correctness & Invariants
 
-Binary search correctness depends on **loop invariants** - properties that hold before and after each iteration.
+Binary search correctness depends on **[[cs/dsa/loop-invariant|loop invariants]]** - properties that hold before and after each iteration.
 
 ### Invariant (Half-Open Form `[lo, hi)`)
 
@@ -240,3 +240,4 @@ Always ensure the search space **strictly shrinks** each iteration.
 - [[cs/dsa/array-operations|Array Operations]]
 
 - [[cs/dsa/bst|Binary Search Tree]]
+

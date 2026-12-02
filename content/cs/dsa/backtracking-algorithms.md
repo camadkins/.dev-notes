@@ -13,7 +13,7 @@ date: 2025-10-16
 
 ## Definition
 
-**Backtracking** is a general algorithmic technique for solving **constraint satisfaction** and **[[cs/math/combinatorics|combinatorial enumeration]]** problems by **incrementally building a partial solution** and abandoning branches as soon as they can no longer lead to a valid (or improved) solution (**pruning**). It performs a **depth-first exploration** of a decision tree, undoing choices ("backtracking") when a dead end is reached.
+**Backtracking** is a general algorithmic technique for solving **constraint satisfaction** and **[[cs/math/combinatorics|combinatorial enumeration]]** problems by **incrementally building a partial solution** and abandoning branches as soon as they can no longer lead to a valid (or improved) solution (**pruning**). It performs a **depth-first exploration** of a decision tree, undoing choices ("backtracking") when a dead end is reached. This is what separates it from [[cs/dsa/brute-force-search|brute force search]], which enumerates the whole candidate set without discarding any of it unexamined.
 
 > [!note] Core idea
 > Explore a **decision tree** with recursion; abandon partial assignments that cannot lead to a valid solution (**pruning**), and backtrack to try alternatives.
@@ -89,7 +89,7 @@ Backtracking is often **exponential in the worst case**, but pruning can reduce 
 
 > [!tip] Useful heuristics
 >
-> - **Ordering**: try most-constrained variables/choices first (fail fast; MRV/LCV in CSPs).
+> - **Ordering**: try the most-constrained **variable** first to fail fast (MRV in CSPs), and order that variable's **values** by the one that rules out fewest options for its neighbors (LCV).
 >
 > - **Constraint propagation**: maintain domains and eliminate inconsistent options early (forward checking, arc consistency).
 >

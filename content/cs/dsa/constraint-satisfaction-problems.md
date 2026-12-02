@@ -15,7 +15,7 @@ aliases: []
 
 A **Constraint Satisfaction Problem (CSP)** encodes a decision problem as a set of **variables** with **domains** and a set of **constraints** restricting which combinations of values are allowed. A **solution** is a total assignment of all variables that satisfies all constraints. CSPs unify problems like [[cs/math/graph-theory|map coloring]], scheduling, timetabling, Sudoku, and n-queens under a common modeling and algorithmic toolkit.
 
-CSP algorithms exploit **structure** - constraint graphs, variable/constraint orderings, and local consistency - to prune search and reduce combinatorial explosion. When exact search is expensive, **local search** (e.g., min-conflicts) often finds high-quality solutions quickly.
+CSP algorithms exploit **structure** - constraint graphs, variable/constraint orderings, and local consistency - to prune search and reduce [[cs/dsa/combinatorial-explosion|combinatorial explosion]]. When exact search is expensive, **local search** (e.g., min-conflicts) often finds high-quality solutions quickly.
 
 ## Motivation
 
@@ -133,7 +133,7 @@ function REVISE(Xi, Xj):
 
 ### Global Constraints & Stronger Propagation
 
-- **All-different:** Use matching-based propagation (Hall intervals) to remove domain values implied by [[cs/math/pigeonhole-principle|pigeonhole]] constraints.
+- **All-different:** Use [[cs/dsa/bipartite-matching|matching]]-based propagation (Hall intervals) to remove domain values implied by [[cs/math/pigeonhole-principle|pigeonhole]] constraints.
 
 - **Cumulative (scheduling):** Propagate resource usage over time windows to prune impossible start times.
 
@@ -169,7 +169,7 @@ Works spectacularly on **n-queens** and many scheduling/timetabling instances.
 
 - **"Arc consistency finds solutions."** It only prunes; finding a solution still needs search or specialized propagation strong enough to force singletons.
 
-- **"Bigger domains are always harder."** Sometimes adding values enables more consistent pairings, allowing stronger propagation. Hardness depends on **constraint tightness** and **graph structure**, not just domain size.
+- **"Bigger domains are always harder."** Sometimes adding values enables more consistent pairings, allowing stronger propagation. Hardness depends on **constraint tightness** and **graph structure**, not domain size alone.
 
 - **"Local search can't solve CSPs with many constraints."** Min-conflicts excels when a **nearby** satisfying assignment exists; restarts and randomization help escape local minima.
 

@@ -28,7 +28,7 @@ The gradient $\nabla J(\mathbf{w})$ is [[cs/math/derivatives-and-gradients|the v
 
 ## The Learning Rate
 
-Everything hinges on $\eta$. The gradient only promises descent in the limit of small steps, so the step size is a gamble: too small and training crawls, too large and you overshoot the valley, bounce around, or diverge outright. CS231n calls picking it one of the more delicate settings, with the practical advice to use the smallest step size that makes steady progress without numerical trouble. In practice nobody keeps $\eta$ fixed; schedules shrink it over time, and the course covers power, exponential, performance, and 1cycle scheduling as standard options.
+Everything hinges on $\eta$. The gradient only promises descent in the limit of small steps, so the step size is a gamble: too small and training crawls, too large and you overshoot the valley, bounce around, or diverge outright. CS231n calls picking it one of the more delicate settings, with the practical advice to use the smallest step size that makes steady progress without numerical trouble. In practice nobody keeps $\eta$ fixed; schedules shrink it over time, and power, exponential, performance, and 1cycle scheduling are standard options.
 
 ## Batch, Mini-Batch, Stochastic
 
@@ -43,7 +43,7 @@ Plain SGD struggles in ravines and on plateaus, so a family of variants modifies
 - **RMSProp** fixes AdaGrad's tendency to shrink the rate toward zero by exponentially decaying the old gradient history.
 - **Adam** (Kingma and Ba, 2014, arXiv:1412.6980) combines both ideas: first-order gradient optimization using adaptive estimates of the first and second moments of the gradient. Its hyperparameters have intuitive interpretations and typically need little tuning, which is a large part of why it became a default.
 
-All of them are still gradient descent at heart. They change how the step is shaped, not the core loop of compute gradient, step downhill, repeat. The deep-network treatment, with the full update equations and how to schedule the learning rate they share, is in [[cs/deep-learning/faster-optimizers-and-learning-rate-scheduling|faster optimizers and learning rate scheduling]].
+All of them are still gradient descent at heart. They change how the step is shaped, not the core loop of compute gradient, step downhill, repeat. The deep-network treatment, with the full update equations and how to schedule the learning rate they share, is in [[cs/deep-learning/optimizers-and-learning-rate-schedules|optimizers and learning rate schedules]].
 
 > [!example]
 > Minimize $J(w) = (w - 3)^2$ with $\eta = 0.25$, starting at $w = 0$. The gradient is $J'(w) = 2(w - 3)$.
@@ -60,6 +60,7 @@ All of them are still gradient descent at heart. They change how the step is sha
 ## Related Notes
 
 - [[cs/machine-learning/loss-functions]] define the surface being descended
+- [[cs/deep-learning/training-loop]] shows where gradient descent fits in training, from linear regression to neural networks
 - [[cs/statistics/simple-linear-regression]] is the cleanest case, a convex bowl with one global minimum
 - [[cs/math/linear-algebra-fundamentals]] for gradients as vectors of partials
 - [[cs/machine-learning/bias-variance-tradeoff]] on why perfectly minimizing training loss can backfire
@@ -73,4 +74,4 @@ All of them are still gradient descent at heart. They change how the step is sha
 - https://cs231n.github.io/optimization-1/ (blindfolded hiker analogy, step size tradeoffs, mini-batch gradients approximating the full objective)
 - https://arxiv.org/abs/1609.04747 (Ruder, "An overview of gradient descent optimization algorithms": GD variants, challenges, and the momentum/AdaGrad/RMSProp/Adam family)
 - https://arxiv.org/abs/1412.6980 (Kingma and Ba, "Adam: A Method for Stochastic Optimization," submitted 22 Dec 2014: first-order, adaptive estimates of lower-order moments, little tuning required)
-- Course framing: CSCE 479/879 (Stephen Scott, UNL), "Basic Artificial Neural Networks" lecture slides
+- "Basic Artificial Neural Networks" lecture slides

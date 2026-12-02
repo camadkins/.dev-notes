@@ -14,13 +14,13 @@ aliases:
 A neural network consumes numbers. Text is [[cs/dsa/strings|a string]]. Something has to sit between them, chopping the string into units and mapping each unit to an index in a fixed vocabulary, and the design of that chopping step quietly constrains everything the model can do. The tokenizer decides what the model is even able to see.
 
 > [!note] The idea
-> Tokenization is a compression problem wearing a machine-learning costume. Split on words and the vocabulary explodes while anything unseen becomes an opaque unknown token; split on characters and nothing is ever unknown but the sequences get long and each unit carries almost no meaning. Subword tokenizers resolve the tension by making unit size frequency-dependent: common words stay whole, rare words fall apart into pieces the model has seen before. The vocabulary size stops being a property of the language and becomes a knob you turn.
+> Tokenization is a compression problem wearing a machine-learning costume. Split on words and the vocabulary explodes while anything unseen becomes an opaque unknown token; split on characters and almost nothing is unknown but the sequences get long and each unit carries almost no meaning. Subword tokenizers resolve the tension by making unit size frequency-dependent: common words stay whole, rare words fall apart into pieces the model has seen before. The vocabulary size stops being a property of the language and becomes a knob you turn.
 
 ## The two bad answers at the ends
 
 Word-level tokenization splits on spaces, punctuation, or language-specific rules, so `"Don't you love 🤗 Transformers?"` becomes something like `["Do", "n't", "you", "love", "🤗", "Transformers", "?"]`. Every unique word needs its own vocabulary entry, and every inflection counts separately: `love`, `loving`, `loved`, and `lovingly` are four unrelated indices. The vocabulary becomes extremely large, the [[cs/deep-learning/embeddings|embedding]] matrix grows with it, and memory and compute go up accordingly. Worse, anything absent from the vocabulary maps to a single `<unk>` token, so the model simply cannot handle new words.
 
-Character-level tokenization inverts every property. The vocabulary is tiny, every word is representable, and there is no unknown-token problem at all. The cost is that sequences become much longer, and a character like `l` carries far less meaning than the word `love`, so performance suffers. For a [[cs/deep-learning/attention-and-transformers|transformer]] whose attention cost grows quadratically in sequence length, longer sequences are not a small price.
+Character-level tokenization inverts every property. The vocabulary is small, and any word can be represented as long as all its characters are in the vocabulary. That makes unknown tokens rare, but a character the vocabulary has never seen still becomes `<unk>`. The cost is that sequences become much longer, and a character like `l` carries far less meaning than the word `love`, so performance suffers. For a [[cs/deep-learning/attention-and-transformers|transformer]] whose attention cost grows quadratically in sequence length, longer sequences are not a small price.
 
 ## Subword units, learned from frequency
 
@@ -30,12 +30,28 @@ Sennrich, Haddow, and Birch made the argument in the machine-translation setting
 
 ## BPE: a 1994 compression algorithm, repurposed
 
-Byte-pair encoding was first described in 1994 by Philip Gage as a way to encode strings of text into smaller strings using a translation table. The original algorithm replaces the [[cs/dsa/huffman-coding|highest-frequency pair]] of bytes with a byte not present in the data and records the substitution, repeating until nothing repeats.
+Byte-pair encoding was first described in 1994 by Philip Gage as a way to encode strings of text into smaller strings using a translation table. The original algorithm replaces the highest-frequency pair of bytes with a byte not present in the data and records the substitution, repeating until nothing repeats. ([[cs/dsa/huffman-coding|Huffman coding]] also builds its result by merging, but it merges the two *least* frequent nodes.)
 
 > [!example] The original compression run
 > Encoding `aaabdaaabac`: the pair `aa` occurs most often, so replace it with an unused byte `Z`, giving `ZabdZabac` with `Z=aa`. Then `ab` becomes `Y`: `ZYdZYac`, `Y=ab`, `Z=aa`. Continue recursively and `ZY` becomes `X`, giving `XdXac`. Decompression is the same replacements in reverse order.
 
-The tokenizer version keeps the merge loop and changes the objective. Compared to the original BPE, the modified version does not aim to maximally compress text but to encode plaintext into tokens, which are natural numbers. It starts by treating each unique character as a one-character token, then repeatedly merges the most frequent adjacent pair into a new longer token, replacing all instances, until the vocabulary reaches a prescribed size. Since the base characters stay in the vocabulary, new words can always be constructed from the final tokens and the initial character set.
+The tokenizer version keeps the merge loop and changes the objective. Compared to the original BPE, the modified version does not aim to maximally compress text but to encode plaintext into tokens, which are natural numbers. It starts by treating each unique character as a one-character token, then repeatedly merges the most frequent adjacent pair into a new longer token, replacing all instances, until the vocabulary reaches a prescribed size. Since the base characters stay in the vocabulary, a new word can be built from the final tokens and the base characters, as long as every character in it is in the base vocabulary.
+
+> [!example] Learn three merges, then encode new words
+> **Learn.** Say the training words are `cat` (6 times), `cats` (4), `hat` (3), and `hot` (2). Start with single characters. The base vocabulary is `a`, `c`, `h`, `o`, `s`, `t`. Count the adjacent pairs, weighting each word by how often it appears, and merge the most common pair. Then count again.
+>
+> | merge | highest counts | new token | training words become |
+> |---|---|---|---|
+> | 1 | `a t` 13, `c a` 10, `t s` 4 | `at` | `c at`, `c at s`, `h at`, `h o t` |
+> | 2 | `c at` 10, `at s` 4, `h at` 3 | `cat` | `cat`, `cat s`, `h at`, `h o t` |
+> | 3 | `cat s` 4, `h at` 3, then `h o` and `o t` at 2 | `cats` | `cat`, `cats`, `h at`, `h o t` |
+>
+> The vocabulary now has 6 base tokens plus 3 merges, for 9 in all.
+>
+> **Encode.** For a new word, don't count anything. Split it into characters and apply the learned merges in the order they were learned. Try `hats` before you read on.
+>
+> - `hats` starts as `h a t s`. Merge 1 makes it `h at s`. Merges 2 and 3 don't apply, so it ends up as three tokens: `h`, `at`, `s`. The training words never included `hats`, but every character was known.
+> - `bat` has a `b`, which isn't in the base vocabulary. Its tokens are `<unk>` and `at`. Merges can't fix a missing character, which is the problem the next section solves.
 
 The vocabulary target is where the tradeoff gets dialed in. Hugging Face's documentation gives the arithmetic directly: target vocabulary size equals base vocabulary size plus number of merges. GPT used BPE with a vocabulary of 40,478 (478 base tokens plus 40,000 merges). More merges means shorter sequences and a bigger embedding table; fewer means the reverse.
 
