@@ -50,7 +50,7 @@ The git model, one idea per note, in the order they build on each other:
 - [[cs/software-engineering/the-three-trees|The Three Trees]] - working directory, index, and HEAD, which is what makes `reset` confusing
 - [[cs/software-engineering/merge-vs-rebase|Merge vs Rebase]] - history as record against history as narrative, and what each costs
 - [[cs/software-engineering/the-reflog|The Reflog]] - the local undo log nobody knows exists
-- [[cs/software-engineering/git-bisect-as-binary-search|Git Bisect as Binary Search]] - a CSCE423 algorithm people run at work without noticing
+- [[cs/software-engineering/git-bisect-as-binary-search|Git Bisect as Binary Search]] - binary search, run at work without noticing
 
 ### DevOps & Deployment
 

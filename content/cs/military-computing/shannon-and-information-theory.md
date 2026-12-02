@@ -38,6 +38,7 @@ Information theory is the foundation under several notes in this cluster. It set
 - [[cs/dsa/huffman-coding|Huffman Coding]], compression resting on entropy
 - [[cs/math/discrete-probability|Discrete Probability]], the mathematics entropy is built from
 - [[cs/military-computing/cryptography-codebreaking-and-the-nsa|Cryptography, Codebreaking, and the NSA]], the secrecy side of Shannon's work
+- [[cs/dsa/max-flow-min-cut-theorem|Max-Flow Min-Cut Theorem]], the network flow theorem Shannon also proved with Elias and Feinstein
 - [[cs/military-computing/index|Computing and the U.S. Military]], the cluster index
 
 ## Sources

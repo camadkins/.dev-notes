@@ -54,6 +54,7 @@ The section tag is **mechanically the note's folder**, via this map. This is the
 | `content/off-watch/golf` | `golf` |
 | `content/off-watch/games` | `games` |
 | `content/off-watch/dnd` | `dnd` |
+| `content/off-watch/bowling` | `bowling` |
 | `content/off-watch` (area hubs) | `off-watch` |
 
 New section = new folder + one new row here. Never a bare tag with no folder.
