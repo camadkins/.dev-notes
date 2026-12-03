@@ -32,12 +32,16 @@ The ten newest. Scores are out of 10.
 
 <!-- library:start (generated, edit library.csv instead) -->
 
+- [[off-watch/books/a-hackers-mind|A Hacker's Mind]], Bruce Schneier, 5/10. Hacking without a computer: tax codes, markets, and politics.
 - [[off-watch/books/a-users-guide-to-democracy|A User's Guide to Democracy]], Nick Capodice and Hannah McCarthy, 8/10. The how-government-works class most of us never actually got.
+- [[off-watch/books/alpha|Alpha]], David Philipps, 8/10. The Eddie Gallagher case, and the SEALs who reported their own chief.
 - [[off-watch/books/challenger|Challenger]], Adam Higginbotham, 9.5/10. The engineers saw it coming. The schedule won anyway.
-- [[off-watch/books/midnight-in-chernobyl|Midnight in Chernobyl]], Adam Higginbotham, 9.5/10. Chernobyl wasn't one bad night. It was years of decisions that made that night possible.
-- [[off-watch/books/presidents-of-war|Presidents of War]], Michael Beschloss, 9/10. Two hundred years of presidents taking the country to war, and how the power to do it kept growing.
-- [[off-watch/books/sandworm|Sandworm]], Andy Greenberg, 9.5/10. The book that made me realize how little most people understand about what a cyberattack can actually do.
-- [[off-watch/books/the-idea-factory|The Idea Factory]], Jon Gertner, 9.5/10. How Bell Labs built a place where inventing things was the job, and why that is so hard to copy.
+- [[off-watch/books/chip-war|Chip War]], Chris Miller, 7/10. How a tiny chip became the most important thing in the world.
+- [[off-watch/books/code-dependent|Code Dependent]], Madhumita Murgia, 6/10. AI from the point of view of the people it gets used on.
+- [[off-watch/books/eat-the-apple|Eat the Apple]], Matt Young, 7/10. A Marine memoir that refuses to make the war look good.
+- [[off-watch/books/elon-musk|Elon Musk]], Ashlee Vance, 9/10. The early SpaceX and Tesla years, before he was everywhere.
+- [[off-watch/books/freezing-order|Freezing Order]], Bill Browder, 6.5/10. Follow the money, and keep following it across borders.
+- [[off-watch/books/hacker-hoaxer-whistleblower-spy|Hacker, Hoaxer, Whistleblower, Spy]], Gabriella Coleman, 6.5/10. Anonymous from the inside, by an anthropologist who spent years with them.
 
 <!-- library:end -->
 
