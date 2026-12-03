@@ -1,4 +1,5 @@
 ---
+- [[cs/networking/link-state-routing-as-shortest-paths|Link-State Routing as Shortest Paths]] - why every router computing its own Dijkstra tree still agrees
 title: Networking
 description: Addressing, transport, routing, the link layer, and the delivery infrastructure that moves packets between machines.
 draft: false

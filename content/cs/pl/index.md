@@ -1,4 +1,5 @@
 ---
+- [[cs/pl/garbage-collection-as-graph-reachability|Garbage Collection as Graph Reachability]] - the heap as a graph, and collection as a traversal from the roots
 title: Programming Language Concepts
 description: "Core ideas behind language design and semantics: grammars, evaluation, types, effects, and modules."
 draft: false

@@ -67,6 +67,7 @@ DS&A studies how to represent data and design algorithms that scale. The notes b
 
 **Trees**
 - [[cs/dsa/trees|Trees Overview]] - [[cs/dsa/binary-tree|Binary Tree]] - [[cs/dsa/types-of-binary-tree|Types of Binary Tree]]
+- [[cs/dsa/building-phylogenetic-trees|Building Phylogenetic Trees]] - recovering a tree from pairwise distances
 - [[cs/dsa/tree-traversal|Tree Traversal]] - [[cs/dsa/preorder|Preorder]] - [[cs/dsa/inorder|Inorder]] - [[cs/dsa/postorder|Postorder]]
 - [[cs/dsa/bst|Binary Search Tree]]
 - [[cs/dsa/avl-tree|AVL Tree]] - [[cs/dsa/avl-rotations|AVL Rotations]]
@@ -113,6 +114,7 @@ DS&A studies how to represent data and design algorithms that scale. The notes b
 - [[cs/dsa/brute-force-search|Brute Force Search]] - the baseline the others are measured against
 - [[cs/dsa/divide-and-conquer|Divide & Conquer]]
 - [[cs/dsa/dynamic-programming|Dynamic Programming]] - [[cs/dsa/knapsack-problem|Knapsack Problem]]
+- [[cs/dsa/edit-distance-and-sequence-alignment|Edit Distance and Sequence Alignment]] - the DP grid behind spell checkers and DNA alignment
 - [[cs/dsa/greedy-algorithms|Greedy Algorithms]] - [[cs/dsa/huffman-coding|Huffman Coding]]
 - [[cs/dsa/backtracking-algorithms|Backtracking]]
 - [[cs/dsa/branch-and-bound|Branch & Bound]]

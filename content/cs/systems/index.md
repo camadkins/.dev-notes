@@ -1,4 +1,5 @@
 ---
+- [[cs/systems/the-scheduler-as-a-priority-queue|The Scheduler as a Priority Queue]] - each scheduling policy is a choice of key for "who runs next"
 title: Systems
 description: Operating systems, memory hierarchies, networking, concurrency, distributed systems, and security - the infrastructure that makes software run.
 draft: false

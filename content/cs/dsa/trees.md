@@ -234,6 +234,8 @@ Trees encode hierarchical relations with clean recursive structure. Key choices 
     
 - [[cs/dsa/graph-representations|Graph Representations]]
 
+- [[cs/dsa/building-phylogenetic-trees|Building Phylogenetic Trees]]
+
 ## Sources
 
 - Tree (graph theory), Wikipedia. https://en.wikipedia.org/wiki/Tree_%28graph_theory%29 . Backs the definition of a tree as a connected acyclic undirected graph, the equivalent characterisation that any two vertices are joined by a unique simple path, the fact that a connected graph on `n` vertices has exactly `n − 1` edges, and the definition of a forest as a disjoint union of trees.

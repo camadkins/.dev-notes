@@ -1,4 +1,6 @@
 ---
+- [[cs/statistics/radiometric-dating-as-exponential-decay|Radiometric Dating as Exponential Decay]] - running the decay backwards to get an age and its error
+- [[cs/statistics/genetic-drift-as-random-sampling|Genetic Drift as Random Sampling]] - each generation a binomial draw from the last
 title: Statistics
 description: Foundations of statistical reasoning - probability distributions, inference, regression, and Bayesian methods for data-driven decision making.
 draft: false

@@ -46,6 +46,7 @@ Flooding every LSA to every router does not scale to a large network, so OSPF di
 - [[cs/systems/bgp-and-internet-routing-as-control|BGP and Internet Routing]] - the exterior gateway protocol OSPF is the interior counterpart to
 - [[cs/systems/network-protocols|Network Protocols]] - where routing protocols sit in the layered stack
 - [[cs/networking/ip-addressing-and-subnetting|IP Addressing and Subnetting]] - the CIDR prefixes OSPF advertises and summarizes
+- [[cs/networking/link-state-routing-as-shortest-paths|Link-State Routing as Shortest Paths]] - why identical maps plus the same Dijkstra run on every router yields consistent routes
 
 ## Sources
 
