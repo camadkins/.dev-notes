@@ -87,6 +87,7 @@ Another form of the same search does not drop values. Instead it looks for how m
 - [[cs/dsa/order-statistics|Order Statistics]]
 - [[cs/dsa/quickselect|Quickselect]]
 - [[cs/dsa/weighted-median|Weighted Median]]
+- [[cs/statistics/sampling-and-sampling-distributions|Sampling and Sampling Distributions]] - the sample median as a statistic with its own sampling distribution
 
 ## Sources
 
