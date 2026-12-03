@@ -9,7 +9,7 @@ tags:
   - tv
   - intelligence
 date: 2026-12-03
-watched: 2026-12-03
+watched: 2026-11-15
 updated:
 status: finished
 year: 2022
