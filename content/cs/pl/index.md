@@ -1,5 +1,4 @@
 ---
-- [[cs/pl/garbage-collection-as-graph-reachability|Garbage Collection as Graph Reachability]] - the heap as a graph, and collection as a traversal from the roots
 title: Programming Language Concepts
 description: "Core ideas behind language design and semantics: grammars, evaluation, types, effects, and modules."
 draft: false
@@ -76,6 +75,7 @@ The smallest language that can compute anything, and the substrate most semantic
 - [[cs/pl/intermediate-representations-and-ssa|Intermediate Representations and SSA]] - the form that makes optimization tractable
 - [[cs/pl/garbage-collection-concepts|Garbage Collection Concepts]] - reachability as the definition of live
 - [[cs/pl/gc-algorithms-mark-sweep-copying-generational|GC Algorithms]] - mark-sweep, copying, generational
+- [[cs/pl/garbage-collection-as-graph-reachability|Garbage Collection as Graph Reachability]] - the heap as a graph, and collection as a traversal from the roots
 - [[cs/pl/concurrency-models-threads-locks-and-actors|Concurrency Models]] - threads and locks, actors, and the alternatives
 
 ---

@@ -1,5 +1,4 @@
 ---
-- [[cs/systems/the-scheduler-as-a-priority-queue|The Scheduler as a Priority Queue]] - each scheduling policy is a choice of key for "who runs next"
 title: Systems
 description: Operating systems, memory hierarchies, networking, concurrency, distributed systems, and security - the infrastructure that makes software run.
 draft: false
@@ -19,6 +18,7 @@ Systems is the study of how software meets hardware - how processes get schedule
 - [[cs/systems/processes-and-threads|Processes & Threads]] - execution units, context switching, scheduling
 - [[cs/systems/file-systems|File Systems]] - inodes, journaling, B-tree indexes
 - [[cs/systems/process-scheduling-algorithms|Process Scheduling Algorithms]] - how the scheduler decides who runs next
+- [[cs/systems/the-scheduler-as-a-priority-queue|The Scheduler as a Priority Queue]] - each scheduling policy is a choice of key for "who runs next"
 - [[cs/systems/context-switching|Context Switching]] - saving and restoring execution state, and what it costs
 - [[cs/systems/system-calls-and-the-kernel-boundary|System Calls and the Kernel Boundary]] - the controlled crossing into privileged code
 - [[cs/systems/interrupts-and-traps|Interrupts and Traps]] - how hardware and software force the kernel's attention
