@@ -54,6 +54,7 @@ Three responses, and a problem needs at least one.
 - [[cs/dsa/constraint-satisfaction-problems|Constraint Satisfaction Problems]] - the discipline of searching an explosive space efficiently
 - [[cs/dsa/asymptotic-notation|Asymptotic Notation]] - the vocabulary that separates polynomial blowup from exponential
 - [[cs/math/combinatorics|Combinatorics]] - where the counts themselves come from
+- [[cs/dsa/p-and-np|P and NP]] - the open question of whether checkable problems are also solvable fast
 
 ## Sources
 

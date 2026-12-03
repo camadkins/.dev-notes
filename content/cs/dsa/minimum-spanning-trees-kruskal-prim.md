@@ -184,6 +184,8 @@ MST construction rests on **cut** and **cycle** properties. **Kruskal** greedily
 
 - [[cs/dsa/max-flow-min-cut-theorem|Max-Flow Min-Cut Theorem]]
 
+- [[cs/dsa/traveling-salesman-problem|Traveling Salesman Problem]]
+
 
 ## Sources
 

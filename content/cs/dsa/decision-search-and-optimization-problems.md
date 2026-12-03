@@ -61,6 +61,8 @@ Recognizing the shape before reaching for a paradigm saves the common failure of
 - [[cs/math/linear-programming-and-duality|Linear Programming and Duality]] - the continuous optimization archetype
 - [[cs/math/convexity-and-optimization-basics|Convexity and Optimization Basics]] - what makes a continuous optimization tractable
 - [[cs/history/turing-and-computability|Turing and Computability]] - decidability, the property decision problems are classified by
+- [[cs/dsa/approximation-algorithms|Approximation Algorithms]] - optimization problems judged by how close an answer gets to the best one
+- [[cs/dsa/polynomial-time-reductions|Polynomial-Time Reductions]] - translating one decision problem into another
 
 ## Sources
 

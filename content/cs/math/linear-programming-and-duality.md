@@ -100,6 +100,7 @@ Historically the influence runs wider than the technique. "Ideas from linear pro
 - [[cs/dsa/dynamic-programming|Dynamic Programming]] - the other standard route from an exponential search space to a tractable one
 - [[cs/dsa/max-flow-min-cut-theorem|Max-Flow Min-Cut Theorem]] - maximum flow and minimum cut written as a primal and its dual
 - [[cs/math/graph-theory|Graph Theory]] - the source of the flow, matching, and covering problems LP relaxations attack
+- [[cs/dsa/vertex-cover|Vertex Cover]] - its LP relaxation is half-integral and gives a factor-2 approximation
 
 ## Sources
 

@@ -70,6 +70,7 @@ Tautologies are the theorems of propositional logic. When a [[cs/pl/intermediate
 - [[cs/math/proof-techniques|Proof Techniques]] - propositional equivalences justify the moves inside a proof
 - [[cs/math/mathematical-induction|Mathematical Induction]] - proves statements that quantify over the naturals, built on this logical base
 - [[cs/math/set-theory-basics|Set Theory Basics]] - AND/OR/NOT mirror intersection, union, and complement exactly
+- [[cs/dsa/circuit-sat-and-sat|CIRCUIT-SAT and SAT]] - writing a circuit as a formula with one variable per wire, the first reduction in NP-completeness
 
 ## Sources
 

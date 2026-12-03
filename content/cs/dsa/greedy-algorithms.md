@@ -185,3 +185,5 @@ Greedy algorithms succeed when **local choices are globally safe**. Prove that p
 - [[cs/dsa/algorithm-efficiency|Algorithm Efficiency]]
 
 - [[cs/dsa/residual-networks-and-augmenting-paths|Residual Networks and Augmenting Paths]]
+
+- [[cs/dsa/set-cover|Set Cover]]
