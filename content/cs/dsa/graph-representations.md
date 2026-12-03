@@ -7,7 +7,7 @@ tags:
   - cs
   - dsa
 date: 2025-10-16
-updated: 2025-10-31
+updated: 2026-12-03
 aliases: []
 ---
 
@@ -94,6 +94,31 @@ Adj[4]: {}
 - **Adjacency matrix:** Mirror entries: `M[u][v] = M[v][u]` for undirected graphs.
 
 
+### The Transpose Graph
+
+The **transpose** of a directed graph `G = (V, E)` is the graph `G^T = (V, E^T)` with the same vertices and every edge reversed: `E^T = {(v, u) : (u, v) in E}`. It is also called the reverse or the converse. The name comes from the matrix form, since the adjacency matrix of `G^T` is the transpose of the adjacency matrix of `G`. For an undirected graph nothing changes, because every edge already runs both ways and the matrix is already symmetric.
+
+Reversing the edges is mostly a mathematical curiosity until the representation matters. With adjacency lists, "which vertices does `u` point to" is one lookup and "which vertices point to `u`" needs a scan of every list. `G^T` turns the second question into the first. The [[cs/dsa/strongly-connected-components|strongly connected components]] algorithm uses it for this reason: its second depth-first search walks edges backward by walking forward over `G^T`.
+
+**From adjacency lists.** Make an empty list `AdjT[v]` for every vertex, then scan every list of `G` once:
+
+```pseudo
+function TRANSPOSE_LISTS(Adj):
+    for v in V:
+        AdjT[v] = empty list
+    for u in V:
+        for v in Adj[u]:
+            append u to AdjT[v]
+    return AdjT
+```
+
+The outer loop visits each vertex once and the inner loop visits each edge once, so the work is `O(n + m)`, and `AdjT` takes the same `Theta(n + m)` space as `Adj`.
+
+**From an adjacency matrix.** Swap entries across the diagonal: `MT[v][u] = M[u][v]`. That touches all `n^2` entries, so it costs `Theta(n^2)` regardless of how many edges exist. It can be done in place for a square matrix by swapping each pair `M[u][v]` and `M[v][u]` once.
+
+> [!example] A transpose by hand
+> For the directed graph in the example above (`0->1`, `0->3`, `1->2`, `2->3`, `3->0`), scanning the lists gives `AdjT[0] = {3}`, `AdjT[1] = {0}`, `AdjT[2] = {1}`, `AdjT[3] = {0, 2}`, and `AdjT[4] = {}`. Row `3` of the transposed matrix is `1 0 1 0 0`, which is column `3` of the original read downward.
+
 ### Weighted Graphs
 
 - **Lists:** Use structs `{to, weight}`; optional secondary index if frequent `(u,v)` lookups are needed (e.g., sort or hash neighbors).
@@ -166,6 +191,8 @@ Representation choices ripple into:
 
 - [[cs/dsa/flow-networks|Flow Networks]]
 
+- [[cs/dsa/strongly-connected-components|Strongly Connected Components]]
+
 ## Sources
 
 - Jeff Erickson, Algorithms, Chapter 5: Basic Graph Algorithms. https://jeffe.cs.illinois.edu/teaching/algorithms/book/05-graphs.pdf . Backs the operation-cost table nearly line for line: adjacency-list space `Theta(V + E)` against adjacency-matrix space `Theta(V^2)` held regardless of the actual edge count, neighbor listing in `Theta(1 + deg(v))` from a list against `Theta(V)` from a matrix row, constant-time edge tests from a matrix, and the improvement of the list-side edge test to `O(1 + log deg(u))` with a balanced search tree or to expected `O(1)` with a hash table. It also backs the traversal comparison in the Algorithmic Fit section, since it gives whatever-first search as `O(V + E)` under a standard adjacency list and `O(V^2 + E)` when the same graph is stored as an adjacency matrix.
@@ -175,3 +202,5 @@ Representation choices ripple into:
 - Dijkstra's algorithm, Wikipedia. https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm . Backs the Dijkstra row's dependence on the queue, not on the graph alone: with adjacency lists and a binary heap the bound is `Theta((|E| + |V|) log |V|)`, a Fibonacci heap improves it to `Theta(|E| + |V| log |V|)`, and the simple version storing the vertex set as an array is `Theta(|V|^2)`.
 - Floyd-Warshall algorithm, Wikipedia. https://en.wikipedia.org/wiki/Floyd%E2%80%93Warshall_algorithm . Backs the claim that Floyd-Warshall is the matrix-shaped choice, running in `Theta(|V|^3)` with `Theta(|V|^2)` space and tending to beat repeated Dijkstra in practice when the graph is dense, while Dijkstra dominates when the graph is sparse.
 - Transitive closure, Wikipedia. https://en.wikipedia.org/wiki/Transitive_closure . Backs the algebraic-methods case for preferring a matrix: the closure is typically stored as a Boolean matrix so that reachability is answered in constant time, it can be computed by the Floyd-Warshall algorithm in `O(n^3)`, and reducing the problem to adjacency-matrix multiplication is what lets fast matrix-multiplication algorithms apply.
+- Transpose graph, Wikipedia. https://en.wikipedia.org/wiki/Transpose_graph . Backs the transpose (also called the reverse or converse) as the directed graph with every edge reversed, the name coming from the adjacency matrix of the reversed graph being the transpose of the original, the contrast between finding outgoing and incoming links, and Kosaraju's algorithm running a search on a graph and then on its reversal.
+- Jeff Erickson, Algorithms, Chapter 6: Depth-First Search. https://jeffe.cs.illinois.edu/teaching/algorithms/book/06-dfs.pdf . Also backs the reversal of a directed graph held in a standard adjacency list being computable in `O(V + E)` time.

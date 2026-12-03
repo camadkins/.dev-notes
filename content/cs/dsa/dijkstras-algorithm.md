@@ -7,7 +7,7 @@ tags:
   - cs
   - dsa
 date: 2025-10-16  
-updated:  
+updated: 2026-12-03
 aliases: []
 ---
 
@@ -156,6 +156,23 @@ Let `n = |V|`, `m = |E|`.
 - **Unreachable vertices:** Leave `dist=∞` and `π=NIL`; they never enter `S`.
     
 
+## A Shortest-Path Tree Is Not a Minimum Spanning Tree
+
+> [!tip] Key takeaway
+> Dijkstra's parent pointers form a shortest-path tree (SPT), which minimizes each vertex's distance from the source. A [[cs/dsa/minimum-spanning-trees-kruskal-prim|minimum spanning tree]] minimizes the total edge weight of the whole tree. These are different goals, and the two trees can differ.
+
+A shortest-path tree (SPT) rooted at `s` is a spanning tree in which the tree path from `s` to every vertex has the shortest-path length in the graph. An MST is judged only by total weight.
+
+> [!example] Counterexample
+> An undirected graph (an MST needs undirected edges) on vertices `s, a, b` with edges `s-a=4`, `s-b=5`, `a-b=3`.
+>
+> - **Shortest-path tree from `s`:** distances are `a=4` (direct) and `b=5` (direct; the route through `a` costs 7). The tree is `{s-a, s-b}`, total weight 9.
+> - **MST:** the two lightest edges `a-b=3` and `s-a=4` connect everything without a cycle. The tree is `{a-b, s-a}`, total weight 7.
+>
+> The trees differ in one edge. The SPT is heavier overall (9 against 7). Inside the MST the path from `s` to `b` is `s-a-b` with length 7, which is longer than the true distance 5. Each tree loses on the other's measure.
+
+Prim's algorithm and Dijkstra's algorithm share a shape (grow a tree, pop the best frontier vertex), but Prim keys the queue by the single crossing edge weight while Dijkstra keys it by the full path length from the source, which is why the results diverge.
+
 ## Summary
 
 Dijkstra’s algorithm grows a **settled set** outward from the source, always expanding the **smallest tentative distance** next. With non-negative edges, each pop finalizes a vertex’s distance. Efficient implementations hinge on a consistent PQ strategy (**decrease-key** or **push-many**), proper relaxation, and a data structure tuned to graph density and workload.
@@ -181,3 +198,5 @@ Dijkstra’s algorithm grows a **settled set** outward from the source, always e
 - 0-1 BFS, Algorithms for Competitive Programming (cp-algorithms). https://cp-algorithms.com/graph/01_bfs.html . Backs the 0-1 BFS variant: when every edge weight is `0` or `1`, single-source shortest paths can be found in `O(|E|)` with an ordinary deque, appending at the front for a weight-zero edge and at the back for a weight-one edge, because in that setting the distances held in the queue span at most one value.
 - Johnson's algorithm, Wikipedia. https://en.wikipedia.org/wiki/Johnson%27s_algorithm . Backs the subroutine application and the reweighting pitfall: Johnson's method reweights edges using Bellman-Ford so that all weights become non-negative while shortest paths are preserved, then runs Dijkstra from each vertex, which is why negative edges must be removed by reweighting rather than fed to Dijkstra directly.
 - Bellman-Ford algorithm, Wikipedia. https://en.wikipedia.org/wiki/Bellman%E2%80%93Ford_algorithm . Backs the negative-edge warning, since Bellman-Ford is the single-source method that admits negative weights and detects a reachable negative cycle, where Dijkstra's greedy choice is invalid.
+- Shortest-path tree, Wikipedia. https://en.wikipedia.org/wiki/Shortest-path_tree . Backs the shortest-path tree definition: a shortest-path tree rooted at a vertex is a spanning tree in which the path distance from the root to every other vertex equals the shortest-path distance in the graph.
+- Minimum spanning tree, Wikipedia. https://en.wikipedia.org/wiki/Minimum_spanning_tree . Backs the MST side of the contrast: an MST is a spanning tree of minimum total edge weight, with the cut property and the sources already cited in that note.

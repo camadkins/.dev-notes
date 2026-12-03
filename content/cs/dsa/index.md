@@ -95,6 +95,7 @@ DS&A studies how to represent data and design algorithms that scale. The notes b
 - [[cs/dsa/ford-fulkerson|Ford-Fulkerson]] - [[cs/dsa/edmonds-karp|Edmonds-Karp]] - [[cs/dsa/bipartite-matching|Bipartite Matching]]
 - [[cs/dsa/minimum-spanning-trees-kruskal-prim|Minimum Spanning Trees]] - [[cs/dsa/kruskals-algorithm|Kruskal's]] - [[cs/dsa/prims-algorithm|Prim's]]
 - [[cs/dsa/topological-sorting|Topological Sorting]] - [[cs/dsa/disjoint-set|Disjoint Set (Union-Find)]]
+- [[cs/dsa/strongly-connected-components|Strongly Connected Components]] - two DFS passes, the second on the transpose
 
 ### Sorting & Searching
 
@@ -108,6 +109,10 @@ DS&A studies how to represent data and design algorithms that scale. The notes b
 **Searching**
 - [[cs/dsa/searching|Searching Overview]]
 - [[cs/dsa/linear-search|Linear Search]] - [[cs/dsa/binary-search|Binary Search]] - [[cs/dsa/ternary-search|Ternary Search]]
+**Selection**
+- [[cs/dsa/order-statistics|Order Statistics]] - the k-th smallest value, and why min, max and median are one problem
+- [[cs/dsa/quickselect|Quickselect]] - [[cs/dsa/median-of-medians|Median of Medians]] - expected and worst-case linear selection
+- [[cs/dsa/weighted-median|Weighted Median]] - [[cs/dsa/median-of-two-sorted-arrays|Median of Two Sorted Arrays]]
 
 ### Algorithmic Paradigms
 

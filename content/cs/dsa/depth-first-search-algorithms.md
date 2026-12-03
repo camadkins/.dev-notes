@@ -6,7 +6,7 @@ tags:
   - cs
   - dsa
 date: 2025-10-16  
-updated:  
+updated: 2026-12-03
 aliases: []
 ---
 
@@ -82,6 +82,12 @@ Edges like `d→c` encountered while `c` is GRAY classify as **back**; an edge f
 
 ![Edge classification in directed vs undirected graphs: directed shows tree, back, forward, cross; undirected shows only tree and back](cs/dsa/assets/dfs-edge-types.svg)
 
+## Finish Times and Strongly Connected Components
+
+Strongly connected components need two things from DFS: finish times, and the nesting of discovery/finish intervals. The nesting rule, the **parenthesis theorem**, is written out in [[cs/dsa/graph-traversals-bfs-dfs|Graph Traversals]]. The algorithm runs one DFS on `G` to get `f[u]` for every vertex, a second DFS on the transpose `G^T` that takes start vertices in decreasing `f[u]`, and reads each tree of the second forest as one component. The proof and the component graph `G^SCC` live in [[cs/dsa/strongly-connected-components|Strongly Connected Components]].
+
+**Finish-time sanity check.** The clock ticks exactly once when a vertex is discovered and exactly once when it finishes. Each of the `|V|` vertices therefore gets one discovery time and one finish time, `2|V|` distinct values in all, and with the clock starting at 1 they are exactly `1` through `2|V|`. The last finish time must equal `2|V|`. If a hand trace ends on anything else, a vertex was skipped or a tick was counted twice. In the table above, 8 vertices end at 16.
+
 ## Complexity Analysis
 
 Let `n = |V|` and `m = |E|`.
@@ -149,6 +155,8 @@ DFS performs a **deep** exploration that yields a DFS forest, timestamps, and ed
 
 - [[cs/dsa/ford-fulkerson|Ford-Fulkerson]]
 
+- [[cs/dsa/strongly-connected-components|Strongly Connected Components]]
+
 ## Sources
 
 - Jeff Erickson, Algorithms, Chapter 6: Depth-First Search. https://jeffe.cs.illinois.edu/teaching/algorithms/book/06-dfs.pdf . Backs the white/gray/black state model as new, active, and finished defined against the clock, the fact that a vertex is active exactly while it sits on the recursion stack so the active vertices always form a directed path, the interval nesting that makes ancestry readable from `d[.]` and `f[.]`, and the four edge classes. It is the source for the correction made to the FORWARD/CROSS branch of the pseudocode: a forward edge satisfies `d[u] < d[v] < f[v] < f[u]`, meaning `v` is already finished and `f[v]` is set when the edge is examined, while a cross edge satisfies `f[v] < d[u]`, so the discovery times alone separate the two cases. It also backs the topological-order application, that every DAG has a topological ordering and the reversal of any postordering is one, and the acyclicity test in `O(V + E)`.
@@ -157,3 +165,5 @@ DFS performs a **deep** exploration that yields a DFS forest, timestamps, and ed
 - Strongly connected component, Wikipedia. https://en.wikipedia.org/wiki/Strongly_connected_component . Backs the Kosaraju/Tarjan scaffolding note: several DFS-based algorithms compute strongly connected components in linear time, Kosaraju's using two depth-first searches where the first fixes the order in which the second visits vertices, and Tarjan's using a single pass with a stack and low numbers.
 - Biconnected component, Wikipedia. https://en.wikipedia.org/wiki/Biconnected_component . Backs the articulation-points application: the classic Hopcroft-Tarjan algorithm runs in linear time on a depth-first search, maintaining each vertex's depth in the DFS tree together with the lowpoint, the lowest depth reachable from any descendant, which is the low-link comparison this note describes.
 - Topological sorting, Wikipedia. https://en.wikipedia.org/wiki/Topological_sorting . Backs the claim that the DFS-based method (prepending each vertex on exit, which is reverse postorder) runs in linear time and is the algorithm described in CLRS, and that a topological ordering exists if and only if the graph is acyclic.
+- Chapter 3: Depth First Search (DFS) And Edge Classification, lecture notes. https://www.csd.uoc.gr/~hy583/papers/ch3_4.pdf . Backs the pseudocode that advances the clock once at each discovery and once at each finish, which gives each vertex one discovery time and one finish time and makes the largest finish time `2|V|` when the clock starts at 1.
+- Kosaraju's algorithm, Wikipedia. https://en.wikipedia.org/wiki/Kosaraju%27s_algorithm . Backs the two-pass use of DFS finish order, with the second search on the reversed graph.

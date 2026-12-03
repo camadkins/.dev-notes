@@ -7,7 +7,7 @@ tags:
   - cs
   - dsa
 date: 2025-10-16
-updated: 2025-12-17
+updated: 2026-12-03
 aliases: []
 ---
 
@@ -112,9 +112,9 @@ Consider an undirected graph with edges `{(0,1),(0,2),(1,3),(2,3),(3,4)}`.
 
 - **BFS from 0** discovers layers: `L0={0}`, `L1={1,2}`, `L2={3}`, `L3={4}`. `dist[4]=3` gives the **shortest hop count** path.
 
-- **DFS from 0** might visit `0->1->3->2->4` depending on neighbor order. Timestamps (one possible run):
-    `d[0]=1,f[0]=10`, `d[1]=2,f[1]=7`, `d[3]=3,f[3]=6`, `d[2]=8,f[2]=9`, `d[4]=4,f[4]=5`.
-    Tree edges: `(0,1),(1,3),(3,4),(0,2)`. Non-tree edges depend on directed/undirected interpretation.
+- **DFS from 0** might visit `0->1->3->2->4` depending on neighbor order. Timestamps (neighbors in increasing order):
+    `d[0]=1,f[0]=10`, `d[1]=2,f[1]=9`, `d[3]=3,f[3]=8`, `d[2]=4,f[2]=5`, `d[4]=6,f[4]=7`.
+    Tree edges: `(0,1),(1,3),(3,2),(3,4)`. The remaining edge `(0,2)` is a back edge from `2` to its ancestor `0`.
 
 
 ## Properties and Relationships
@@ -140,6 +140,29 @@ With discovery `d[u]` and finish `f[u]` times:
 
 
 For **undirected** graphs, DFS edges are either **tree** or **back** (each undirected non-tree edge appears as two directed back edges).
+
+## The Parenthesis Theorem
+
+Every vertex gets an interval `[d[u], f[u]]` in a depth-first search. These intervals never partly overlap. The **parenthesis theorem** says that for any two vertices `u` and `v` of a directed or undirected graph, exactly one of three things holds:
+
+1. The intervals `[d[u], f[u]]` and `[d[v], f[v]]` are disjoint, and neither vertex is a descendant of the other in the DFS forest.
+2. The interval of `u` sits inside the interval of `v`, and `u` is a descendant of `v`.
+3. The interval of `v` sits inside the interval of `u`, and `v` is a descendant of `u`.
+
+A corollary reads ancestry straight from the numbers: `v` is a proper descendant of `u` exactly when `d[u] < d[v] < f[v] < f[u]`.
+
+**The "(u" and "u)" trick.** Write `(u` at the moment `u` is discovered and `u)` at the moment it finishes. Reading the events in time order gives a string of properly nested parentheses, like `(p (q q) p)`. A pair that closes before another opens is case 1. A pair that opens and closes between another vertex's two marks is case 2 or 3. Two pairs can never cross, as in `(p (q p) q)`, which is why the string is always balanced.
+
+The reason is the recursion. `u` is finished only after every call made inside `DFS_VISIT(u)` has returned. If `v` is discovered while `u` is still open, `v` is a descendant of `u` and must finish first, which puts its interval inside. If `v` is discovered after `u` has finished, its interval starts after `u`'s ends.
+
+> [!example] One run, three cases
+> Take a directed graph with edges `p->q`, `q->r`, `r->q`, `p->s`, `s->r`, `t->s`, with neighbors and the outer loop in alphabetical order. The search gives `p` 1/8, `q` 2/5, `r` 3/4, `s` 6/7, and `t` 9/10, and the parenthesis string is `(p (q (r r) q) (s s) p) (t t)`.
+>
+> - `q` and `r`: `[3, 4]` sits inside `[2, 5]`, so `r` is a descendant of `q`.
+> - `q` and `s`: `[2, 5]` and `[6, 7]` are disjoint, so neither is a descendant of the other, though both are children of `p`.
+> - `p` and `t`: `[1, 8]` and `[9, 10]` are disjoint, and they are roots of separate trees.
+
+The edge types above follow from the same nesting. A forward or tree edge `(u, v)` has `v` nested inside `u`, a back edge has `u` nested inside `v`, and a cross edge has `v` finishing before `u` is discovered. Finish times also drive [[cs/dsa/strongly-connected-components|strongly connected components]]. For the clock bookkeeping, see [[cs/dsa/depth-first-search-algorithms|Depth-First Search (DFS)]].
 
 ## Implementation or Practical Context
 
@@ -255,3 +278,5 @@ function DFS_TOPO(Adj):  // returns topological order or error on cycle
 - Strongly connected component, Wikipedia. https://en.wikipedia.org/wiki/Strongly_connected_component . Backs the directed-reachability paragraph: the strongly connected components partition a directed graph, they can be found in linear time `Theta(V + E)`, and several algorithms based on depth-first search compute them, including Kosaraju's two-pass method and Tarjan's single-pass low-link method.
 - Path-based strong component algorithm, Wikipedia. https://en.wikipedia.org/wiki/Path-based_strong_component_algorithm . Backs naming Gabow alongside Kosaraju and Tarjan as a DFS-based SCC method: it identifies Gabow's version (2000) as one of the path-based algorithms that run a depth-first search with two auxiliary stacks.
 - Bipartite graph, Wikipedia. https://en.wikipedia.org/wiki/Bipartite_graph . Backs the bipartite test: a graph is bipartite exactly when it is 2-colorable and exactly when it contains no odd cycle, and the test can be run with breadth-first search giving each node the opposite color to its parent, where an edge to an already-colored vertex of the same color exhibits an odd cycle and proves the graph is not bipartite.
+- Chapter 3: Depth First Search (DFS) And Edge Classification, lecture notes. https://www.csd.uoc.gr/~hy583/papers/ch3_4.pdf . Backs the parenthesis theorem with its three cases and the "(u" and "u)" parenthesis structure, where discovery and finish events form a properly nested expression.
+- Jeff Erickson, Algorithms, Chapter 6: Depth-First Search. https://jeffe.cs.illinois.edu/teaching/algorithms/book/06-dfs.pdf . Also backs the intervals being either disjoint or nested, and containing exactly when one vertex is an ancestor of the other, because a vertex's start is stamped on entering the recursion and its finish on leaving it.

@@ -262,6 +262,8 @@ Quick sort partitions an array around a pivot and sorts subarrays recursively. W
 
 - [[cs/dsa/recurrences-master-theorem|Recurrences - Master Theorem]]
 
+- [[cs/dsa/quickselect|Quickselect]]
+
 ## Sources
 
 - Quicksort, Wikipedia. https://en.wikipedia.org/wiki/Quicksort . Backs the divide-and-conquer partition-and-recurse structure and its in-place operation, the `O(n log n)` average and `O(n²)` worst-case entries in the infobox, the Lomuto scheme attributed to Nico Lomuto with pivot at the end and its degradation to `O(n²)` on already ordered input, the Hoare scheme as two pointers moving inward from both ends and exchanging inversions until they cross, and the specific claim that Lomuto "is inferior to Hoare's scheme because it does three times more swaps on average and degrades to `O(n²)` runtime when all elements are equal".

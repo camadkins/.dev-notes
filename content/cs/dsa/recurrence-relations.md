@@ -195,6 +195,8 @@ Recurrence relations are the lingua franca for analyzing recursive and increment
 
 - [[cs/dsa/dynamic-programming|Dynamic Programming]]
 
+- [[cs/dsa/median-of-medians|Median of Medians]]
+
 ## Sources
 
 - Jeff Erickson, Solving Recurrences (Algorithms appendix II), University of Illinois. https://jeffe.cs.illinois.edu/teaching/algorithms/notes/99-recurrences.pdf . Backs the recursion-tree method exactly as the note describes it: the tree for T(n) = aT(n/b) + f(n) has a^i nodes at depth i each holding f(n/b^i), depth log_b n because n/b^L = 1, and a last level worth Theta(n^{log_b a}), so the total is a geometric series in which only the largest term survives. It also backs the Fibonacci claim, proving inductively that F_n is Theta(phi^n) with phi the golden ratio, and it backs the note's remark that the exact base case does not matter for asymptotics while the domain assumption that n is a power of b can be discharged later.
