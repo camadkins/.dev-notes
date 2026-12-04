@@ -67,6 +67,7 @@ DS&A studies how to represent data and design algorithms that scale. The notes b
 
 **Trees**
 - [[cs/dsa/trees|Trees Overview]] - [[cs/dsa/binary-tree|Binary Tree]] - [[cs/dsa/types-of-binary-tree|Types of Binary Tree]]
+- [[cs/dsa/building-phylogenetic-trees|Building Phylogenetic Trees]] - recovering a tree from pairwise distances
 - [[cs/dsa/tree-traversal|Tree Traversal]] - [[cs/dsa/preorder|Preorder]] - [[cs/dsa/inorder|Inorder]] - [[cs/dsa/postorder|Postorder]]
 - [[cs/dsa/bst|Binary Search Tree]]
 - [[cs/dsa/avl-tree|AVL Tree]] - [[cs/dsa/avl-rotations|AVL Rotations]]
@@ -94,6 +95,7 @@ DS&A studies how to represent data and design algorithms that scale. The notes b
 - [[cs/dsa/ford-fulkerson|Ford-Fulkerson]] - [[cs/dsa/edmonds-karp|Edmonds-Karp]] - [[cs/dsa/bipartite-matching|Bipartite Matching]]
 - [[cs/dsa/minimum-spanning-trees-kruskal-prim|Minimum Spanning Trees]] - [[cs/dsa/kruskals-algorithm|Kruskal's]] - [[cs/dsa/prims-algorithm|Prim's]]
 - [[cs/dsa/topological-sorting|Topological Sorting]] - [[cs/dsa/disjoint-set|Disjoint Set (Union-Find)]]
+- [[cs/dsa/strongly-connected-components|Strongly Connected Components]] - two DFS passes, the second on the transpose
 
 ### Sorting & Searching
 
@@ -107,16 +109,38 @@ DS&A studies how to represent data and design algorithms that scale. The notes b
 **Searching**
 - [[cs/dsa/searching|Searching Overview]]
 - [[cs/dsa/linear-search|Linear Search]] - [[cs/dsa/binary-search|Binary Search]] - [[cs/dsa/ternary-search|Ternary Search]]
+**Selection**
+- [[cs/dsa/order-statistics|Order Statistics]] - the k-th smallest value, and why min, max and median are one problem
+- [[cs/dsa/quickselect|Quickselect]] - [[cs/dsa/median-of-medians|Median of Medians]] - expected and worst-case linear selection
+- [[cs/dsa/weighted-median|Weighted Median]] - [[cs/dsa/median-of-two-sorted-arrays|Median of Two Sorted Arrays]]
 
 ### Algorithmic Paradigms
 
 - [[cs/dsa/brute-force-search|Brute Force Search]] - the baseline the others are measured against
 - [[cs/dsa/divide-and-conquer|Divide & Conquer]]
 - [[cs/dsa/dynamic-programming|Dynamic Programming]] - [[cs/dsa/knapsack-problem|Knapsack Problem]]
+- [[cs/dsa/edit-distance-and-sequence-alignment|Edit Distance and Sequence Alignment]] - the DP grid behind spell checkers and DNA alignment
 - [[cs/dsa/greedy-algorithms|Greedy Algorithms]] - [[cs/dsa/huffman-coding|Huffman Coding]]
 - [[cs/dsa/backtracking-algorithms|Backtracking]]
 - [[cs/dsa/branch-and-bound|Branch & Bound]]
 - [[cs/dsa/constraint-satisfaction-problems|Constraint Satisfaction]]
+
+### Intractability & Approximation
+
+- [[cs/dsa/p-and-np|P and NP]] - solving a problem fast against checking an answer fast
+- [[cs/dsa/np-completeness|NP-Completeness]] - the hardest problems in NP, and how NP-hard differs
+- [[cs/dsa/polynomial-time-reductions|Polynomial-Time Reductions]] - turning one problem into another, and which way the hardness flows
+- [[cs/dsa/pseudo-polynomial-time|Pseudo-Polynomial Time]] - why a running time in the number's value can be exponential in its size
+- [[cs/dsa/circuit-sat-and-sat|Circuit-SAT and SAT]] - the first link in the chain, one variable per wire
+- [[cs/dsa/three-cnf-sat|3-CNF-SAT]] - every clause down to three literals without changing the answer
+- [[cs/dsa/clique-problem|Clique Problem]] - a formula as a graph, where a clique is a set of choices that agree
+- [[cs/dsa/vertex-cover|Vertex Cover]] - the complement of a clique, and a 2-approximation
+- [[cs/dsa/hamiltonian-cycle|Hamiltonian Cycle]] - easy to check, hard to find
+- [[cs/dsa/traveling-salesman-problem|Traveling Salesman Problem]] - NP-complete in general, 2-approximable with the triangle inequality
+- [[cs/dsa/subset-sum|Subset Sum]] - NP-complete, yet a DP works when the target is small
+- [[cs/dsa/approximation-algorithms|Approximation Algorithms]] - proving a ratio without knowing the best answer
+- [[cs/dsa/approximation-schemes-ptas-and-fptas|Approximation Schemes (PTAS and FPTAS)]] - pick the error, pay for it in time
+- [[cs/dsa/set-cover|Set Cover]] - greedy costs at most a log factor
 
 ### Math Foundations
 

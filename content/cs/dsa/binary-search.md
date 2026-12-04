@@ -242,3 +242,5 @@ Always ensure the search space **strictly shrinks** each iteration.
 - [[cs/dsa/bst|Binary Search Tree]]
 
 - [[cs/software-engineering/git-bisect-as-binary-search|Git Bisect as Binary Search]] - the monotone-predicate form running over a commit graph instead of an array
+
+- [[cs/dsa/median-of-two-sorted-arrays|Median of Two Sorted Arrays]] - the same halving idea, used to find the median of two sorted arrays in logarithmic time

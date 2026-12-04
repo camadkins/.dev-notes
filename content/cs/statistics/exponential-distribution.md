@@ -83,3 +83,4 @@ The median is always less than the mean for an exponential distribution, reflect
 - [[cs/statistics/poisson-distribution|Poisson Distribution]] - counts events in an interval; the exponential models time between those events
 - [[cs/statistics/normal-distribution|Normal Distribution]] - another foundational continuous distribution, used when many independent factors combine additively
 - [[cs/statistics/probability-distributions|Probability Distributions]] - overview of the broader distribution taxonomy
+- [[cs/statistics/radiometric-dating-as-exponential-decay|Radiometric Dating as Exponential Decay]] - the same curve run backwards to turn a remaining fraction into an age and an error bar

@@ -54,6 +54,7 @@ The design requirements Wikipedia records are: "Separate processes into multiple
 - [[cs/systems/processes-and-threads|Processes & Threads]] - the execution units the scheduler multiplexes, with a shorter scheduling table
 - [[cs/systems/context-switching|Context Switching]] - the per-preemption cost that makes short quanta expensive
 - [[cs/systems/distributed-consensus|Distributed Consensus]] - scheduling's cross-machine cousin, ordering work across nodes rather than on one CPU
+- [[cs/systems/the-scheduler-as-a-priority-queue|The Scheduler as a Priority Queue]] - the ready queue as a data structure, from CFS's red-black tree to EEVDF
 
 ## Sources
 

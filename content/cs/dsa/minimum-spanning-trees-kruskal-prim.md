@@ -8,7 +8,7 @@ tags:
   - cs
   - dsa
 date: 2025-10-16
-updated: 2026-01-03
+updated: 2026-12-03
 aliases: []
 ---
 
@@ -65,6 +65,39 @@ Imagine a five-vertex graph. The **lightest cut edge** across `{A,B}` and `{C,D,
 - **Matroid view.** Kruskal realizes a **greedy algorithm on a graphic matroid**; the cut property generalizes as a matroid **exchange** argument.
 
 - **Edge vs vertex perspective.** Kruskal is an **edge-centric** scan; Prim is a **vertex-centric** growth.
+
+## Generic MST Method and the Cut Property
+
+> [!tip] Key takeaway
+> The generic method grows an edge set `A` that is always a subset of some MST, adding one **safe edge** at a time. The cut property says how to certify safety: pick any cut that no edge of `A` crosses, and the lightest edge crossing it is safe. The method is correct but is not yet an algorithm, because it never says which cut to look at. Kruskal and Prim are two answers to that question.
+
+**The loop.** Start with `A` empty. While `A` is not a spanning tree, find an edge `(u, v)` such that `A ∪ {(u, v)}` is still a subset of some MST (a **safe** edge for `A`), and add it. The invariant "`A` is inside some MST" holds at the start, is preserved by every safe addition, and at the end `A` is a spanning tree inside an MST, so it is that MST.
+
+**Two extra terms.** The cut and crossing definitions above carry over. A cut **respects** a set of edges `A` when no edge of `A` crosses it. A **light edge** of a cut is a crossing edge whose weight is the minimum among all crossing edges (several edges can tie).
+
+**Cut property, relative to `A`.** If `A` is a subset of some MST, the cut `(S, V\S)` respects `A`, and `(u, v)` is a light edge crossing it, then `(u, v)` is safe for `A`, meaning `A ∪ {(u, v)}` is still a subset of some MST. The earlier statement of the property is the special case `A = ∅`, where every cut respects `A`. The `A`-relative form is the one the two algorithms need, because they add edges to a partly built tree or forest.
+
+**Exchange proof, step by step.**
+
+1. Take an MST `T` that contains `A`. If `T` already contains `(u, v)`, then `A ∪ {(u, v)}` sits inside `T` and nothing needs proving.
+2. Otherwise `T` is connected, so it holds a path from `u` to `v`. That path starts in `S` and ends outside `S`, so at least one of its edges crosses the cut. Call one such edge `(x, y)`.
+3. `(x, y)` is not in `A`, because the cut respects `A`.
+4. Delete `(x, y)` from `T`. Since `T` is a tree, this leaves exactly two components, one holding `u` and the other `v`. Adding `(u, v)` joins them again. The result `T' = T - (x, y) + (u, v)` is a spanning tree.
+5. `(u, v)` is light and `(x, y)` crosses the same cut, so `w(u, v) ≤ w(x, y)`. Therefore `w(T') = w(T) - w(x, y) + w(u, v) ≤ w(T)`. Because `T` was already minimum, `T'` is minimum too, and `w(T') = w(T)`.
+6. `T'` contains `A` (only `(x, y)`, which is not in `A`, was removed) and contains `(u, v)`. So `A ∪ {(u, v)}` lies inside the MST `T'`, which is what safe means.
+
+If the weights are all distinct and `T` omits `(u, v)`, step 5 becomes strict, `w(T') < w(T)`, which contradicts `T` being minimum. That is why distinct weights force every light edge into the unique MST, while ties only guarantee some MST contains it.
+
+> [!example] The exchange on a concrete graph
+> Vertices `P, Q, R, U` with edges `PQ=1`, `RU=2`, `QR=3`, `PU=3`, `PR=5`, `QU=6`. Of its 16 spanning trees, exactly two have the minimum weight 6: `{PQ, RU, QR}` and `{PQ, RU, PU}`.
+>
+> Let `A = {PQ}` and take the cut `S = {P, Q}` versus `{R, U}`. It respects `A`, since `PQ` has both ends in `S`. The crossing edges are `QR=3`, `PU=3`, `PR=5`, `QU=6`, so the light edges are `QR` and `PU`. Choose `(u, v) = (Q, R)`.
+>
+> Let `T = {PQ, RU, PU}`, an MST of weight 6 that lacks `QR`. The path in `T` from `Q` to `R` is `Q-P-U-R`. Its only crossing edge is `(x, y) = (P, U)`, weight 3. Swap: `T' = T - PU + QR = {PQ, RU, QR}`. Weight: `1 + 2 + 3 = 6`, the same as `T`, so `T'` is an MST and contains both `PQ` and `QR`. Had `PU` weighed 4, the swap would have lowered the weight and `T` could not have been an MST.
+
+**Why the loop is not yet an algorithm.** The cut property proves that any choice of respecting cut and light edge keeps the invariant, so every run ends at an MST. But the loop only says "find a safe edge." Nothing in it says how to find a respecting cut, how to find its light edge quickly, or how to organize the scan. The choice of cut and the structure that finds its light edge are what turn the method into a specific algorithm with a specific cost.
+
+**Kruskal and Prim as two ways to pick the cut.** Prim's algorithm fixes the cut as (current tree, everything else) and takes its light edge. Kruskal's algorithm takes the lightest edge that leaves some component of the current forest, which is the light edge of the cut (that component, everything else). Both cuts respect the edges already chosen, so each step is safe by the `A`-relative property. The step-by-step correctness sketches in the two algorithm sections below apply this directly.
 
 ## Implementation or Practical Context
 
@@ -184,6 +217,8 @@ MST construction rests on **cut** and **cycle** properties. **Kruskal** greedily
 
 - [[cs/dsa/max-flow-min-cut-theorem|Max-Flow Min-Cut Theorem]]
 
+- [[cs/dsa/traveling-salesman-problem|Traveling Salesman Problem]]
+
 
 ## Sources
 
@@ -194,3 +229,5 @@ MST construction rests on **cut** and **cycle** properties. **Kruskal** greedily
 - Disjoint-set data structure, Wikipedia. https://en.wikipedia.org/wiki/Disjoint-set_data_structure . Backs the DSU requirement and the `alpha(n)` figure: a disjoint-set forest performs union and find in near-constant amortized time, `O(m alpha(n))` total for `m` operations, and tree height is controlled by union by size or union by rank while path compression flattens the find path, which is why omitting either degrades the bound.
 - Borůvka's algorithm, Wikipedia. https://en.wikipedia.org/wiki/Bor%C5%AFvka%27s_algorithm . Backs the Boruvka variant described in the hybrids section: each round finds the connected components of the current forest and the cheapest edge leaving each one, each repetition reduces the number of trees within a component to at most half its former value, and the running time is `O(|E| log |V|)`. It also records that the algorithm is frequently called Sollin's algorithm especially in the parallel computing literature, which is the parallel-friendliness this note claims.
 - Matroid, Wikipedia. https://en.wikipedia.org/wiki/Matroid . Backs the matroid view: every finite graph or multigraph yields a cycle matroid whose independent sets are exactly the forests, that is, the edge sets containing no simple cycle, and a maximum-weight independent set in a weighted matroid is found by a greedy algorithm, a property that in fact characterizes matroids. Kruskal's edge-order scan is that greedy algorithm run on the graphic matroid, with weights negated so the extremum is a minimum.
+- Minimum spanning tree (generic method and cut property), Computer Science and Engineering, HKUST lecture notes on the CLRS treatment. https://www.cse.ust.hk/~dekai/271/notes/L07/L07.pdf . Backs the generic loop (start from empty `A`, repeatedly add a safe edge, safe meaning `A` plus the edge is still a subset of some MST), the definitions of cut, crossing, respecting and light edge, the statement that a light edge crossing a cut that respects `A` is safe, the proof outline (take an MST containing `A`, find an edge of its `u`-to-`v` path that crosses the cut, swap it for the light edge, the new tree is no heavier), and the remark that the choice of respecting cut is free, with Prim's algorithm choosing the cut by growing one tree.
+- Jeff Erickson, Algorithms, Chapter 7 (generic algorithm and exchange proof). https://jeffe.cs.illinois.edu/teaching/algorithms/book/07-mst.pdf . Backs the framing of every MST algorithm as an instance of one generic strategy that keeps a forest inside the MST and adds safe edges, the statement that the generic loop needs a rule for which safe edges to add and how to find them, the exchange proof (path between the light edge's endpoints crosses the cut at some edge, removing it leaves two components, adding the light edge gives a new spanning tree, strictly lighter under distinct weights), and the Kruskal observation that an edge in increasing-weight order is safe exactly when its endpoints lie in different components.

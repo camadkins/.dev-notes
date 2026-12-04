@@ -46,6 +46,10 @@ A short, honest read on the book. What it is trying to do, whether it pulls it o
 
 - [The padding, the weak arguments, the parts you skimmed. Be honest, it makes the review real.]
 
+## The CISSP Angle
+
+Tech or security books only, and only when the tie is real. Name the domain and the one concept the book teaches, tied to a scene. Delete this section otherwise.
+
 ## Quotes
 
 > [A line worth keeping, with the page if you have it.]

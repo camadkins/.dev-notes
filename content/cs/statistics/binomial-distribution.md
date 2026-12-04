@@ -84,5 +84,6 @@ The place you'll encounter it most directly is **[[cs/software-engineering/featu
 - [[cs/statistics/probability-distributions|Probability Distributions]] - overview that introduces the binomial alongside other distributions
 - [[cs/statistics/geometric-distribution|Geometric Distribution]] - models trials until the *first* success rather than counting successes in $n$ trials
 - [[cs/statistics/poisson-distribution|Poisson Distribution]] - approximates the binomial when $n$ is large and $p$ is small
+- [[cs/statistics/genetic-drift-as-random-sampling|Genetic Drift as Random Sampling]] - the binomial draw repeated every generation in the Wright-Fisher model
 
 > **Note:** [[cs/statistics/probability-distributions|Probability Distributions]] covers the binomial at an overview level. This note provides a deeper treatment with worked examples and CS applications.

@@ -99,3 +99,4 @@ This directly informs maintenance scheduling and spare-parts inventory.
 - [[cs/statistics/probability-distributions|Probability Distributions]] - each distribution has characteristic expected values
 - [[cs/dsa/best-worst-average-cases|Best, Worst, and Average Cases]] - expected value defines the average case
 - [[cs/dsa/quick-sort|Quick Sort]] - average-case $O(n \log n)$ derived via linearity of expectation
+- [[cs/dsa/weighted-median|Weighted Median]] - the value minimizing expected absolute distance when the weights are probabilities

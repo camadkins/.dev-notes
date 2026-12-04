@@ -98,3 +98,5 @@ Given a directed graph with edge capacities (a [[cs/dsa/flow-networks|flow netwo
 - [[cs/dsa/graph-representations|Graph Representations]] - adjacency list vs adjacency matrix
 - [[cs/math/combinatorics|Combinatorics]] - counting arguments used in graph proofs
 - [[cs/math/mathematical-induction|Mathematical Induction]] - induction on vertices/edges is a core proof technique in graph theory
+- [[cs/dsa/hamiltonian-cycle|Hamiltonian Cycle]] - the decision problem behind Hamilton circuits, shown NP-complete
+- [[cs/dsa/clique-problem|Clique Problem]] - complete subgraphs, and how a 3-CNF formula becomes a graph

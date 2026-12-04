@@ -172,3 +172,9 @@ Knapsack DP patterns generalize to **budgeted optimization**, **subset-sum**, an
 - [[cs/dsa/branch-and-bound|Branch and Bound]]
 
 - [[cs/dsa/algorithm-efficiency|Algorithm Efficiency]]
+
+- [[cs/dsa/approximation-schemes-ptas-and-fptas|Approximation Schemes (PTAS and FPTAS)]]
+
+- [[cs/dsa/subset-sum|Subset Sum]]
+
+- [[cs/dsa/pseudo-polynomial-time|Pseudo-Polynomial Time]]

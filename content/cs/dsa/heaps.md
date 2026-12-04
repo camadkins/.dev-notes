@@ -188,6 +188,8 @@ Heaps pair a **local order constraint** (parent vs children) with a **complete-t
 
 - [[cs/dsa/priority-queue|Priority Queue]]
 
+- [[cs/dsa/order-statistics|Order Statistics]]
+
 ## Sources
 
 - Dijkstra's algorithm, Wikipedia. https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm . Backs the graph-density direction this note gives twice: the simple array implementation runs in Theta(V^2), and it is for sparse graphs, those with far fewer than V^2 edges, that storing adjacency lists and using a binary, pairing, or Fibonacci heap as the priority queue makes Dijkstra faster. It also backs the Fibonacci-heap remark, since the Fredman and Tarjan bound of Theta(E + V log V) improves on the binary heap by a wider margin as E grows toward V^2.

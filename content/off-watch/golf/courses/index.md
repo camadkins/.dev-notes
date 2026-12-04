@@ -15,16 +15,20 @@ One note per course. Each one holds the whole story of the round: a short readab
 
 New course? Copy the `course template`, rename it to the course (`pebble-beach.md`), drop in the photos, and fill it out while the round is fresh.
 
+### Next up
+
+The wishlist lives in [[off-watch/golf/bucket-list|The Bucket List]].
+
+### Recommended
+
+Picks land here once a few courses are logged.
+
 ### Played
 
 Nothing logged yet. The first review lands here.
 
 <!-- As reviews are written, list them by course with a one-line take and the rating, newest first.
      Example: a row linking the course note (off-watch/golf/courses/pebble-beach), a one-line take, and the rating. -->
-
-### Want to play
-
-The wishlist lives in [[off-watch/golf/bucket-list|The Bucket List]].
 
 ---
 

@@ -25,9 +25,11 @@ Statistics provides the mathematical framework for reasoning under uncertainty. 
 
 - [[cs/statistics/probability-distributions|Probability Distributions]] - overview of discrete and continuous families; PMFs, PDFs, and CDFs
 - [[cs/statistics/binomial-distribution|Binomial Distribution]] - counting successes in fixed independent trials
+- [[cs/statistics/genetic-drift-as-random-sampling|Genetic Drift as Random Sampling]] - each generation a binomial draw from the last
 - [[cs/statistics/geometric-distribution|Geometric Distribution]] - trials until the first success
 - [[cs/statistics/poisson-distribution|Poisson Distribution]] - event counts in a fixed interval at constant rate
 - [[cs/statistics/exponential-distribution|Exponential Distribution]] - waiting time between Poisson events
+- [[cs/statistics/radiometric-dating-as-exponential-decay|Radiometric Dating as Exponential Decay]] - running the decay backwards to get an age and its error
 - [[cs/statistics/normal-distribution|Normal Distribution]] - the Gaussian bell curve; foundation for inference
 
 ### Statistical Inference

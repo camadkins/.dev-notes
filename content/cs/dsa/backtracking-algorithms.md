@@ -202,3 +202,5 @@ Engineering notes:
 - [[cs/dsa/depth-first-search-algorithms|Depth-First Search]]
 
 - [[cs/dsa/constraint-satisfaction-problems|Constraint Satisfaction Problems]]
+
+- [[cs/dsa/three-cnf-sat|3-CNF-SAT]]

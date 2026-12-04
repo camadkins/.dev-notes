@@ -36,6 +36,7 @@ Networking is the study of getting bytes from one machine to another across equi
 
 - [[cs/networking/routing-and-longest-prefix-match|Routing and Longest Prefix Match]] - how a router picks the next hop
 - [[cs/networking/ospf-and-link-state-routing|OSPF and Link-State Routing]] - every router building the same map of the area
+- [[cs/networking/link-state-routing-as-shortest-paths|Link-State Routing as Shortest Paths]] - why every router computing its own Dijkstra tree still agrees
 
 ### Transport
 

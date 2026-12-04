@@ -142,6 +142,10 @@ Proper GC tuning balances:
 - [[cs/pl/abstract-machines-cek-secd|Abstract Machines: CEK and SECD]]
 - [[cs/pl/evaluation-order-and-strictness|Evaluation Order & Strictness]]
 
+## Related Notes
+
+- [[cs/pl/garbage-collection-as-graph-reachability|Garbage Collection as Graph Reachability]]
+
 ## Sources
 
 - "Tracing garbage collection," Wikipedia. https://en.wikipedia.org/wiki/Tracing_garbage_collection . Supports the mark phase tracing reachable objects from roots and the sweep phase reclaiming the rest, the tri-color marking abstraction (white/grey/black sets), the invariant that no black object points to a white one, and write barriers that preserve correctness during concurrent marking.

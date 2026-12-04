@@ -81,6 +81,7 @@ Rice's theorem also names the four ways out, and every real system takes one of 
 - [[cs/dsa/decision-search-and-optimization-problems|Decision, Search, and Optimization Problems]] - the same yes-or-no framing, one floor up in complexity theory
 - [[cs/pl/type-systems-goals-guarantees|Type Systems: Goals & Guarantees]] - the syntactic question a type checker asks in place of the undecidable semantic one
 - [[cs/languages/TypeScript/type-level-computation-and-its-limits|Type-Level Computation and Its Limits]] - one compiler paying Rice's bill in the form of a recursion budget
+- [[cs/dsa/np-completeness|NP-Completeness]] - the same reduction argument with a polynomial-time bound
 
 ## Sources
 
